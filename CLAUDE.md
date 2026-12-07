@@ -13,6 +13,10 @@ This project uses **bd** (beads) for issue tracking. Run `bd prime` for full wor
 > source of truth; don't `bd import` during normal operation; don't
 > reach for third-party Dolt hosting before trying the default).
 
+## Agent skills
+
+Jira project key: INFRA.
+
 ## Quick Reference
 
 ```bash
