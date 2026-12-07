@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "racli",
+  "project_id": "5b20e228-d591-4eea-bb1d-a73428fa1293"
+}
