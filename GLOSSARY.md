@@ -7,7 +7,7 @@ may run which command line without knowing that CLI.
 
 **RACLI**:
 Resource-Action Command Line Interface: a convention for how a command line names a Resource
-and the Action taken on it. It is not a program, and it is not a policy format.
+and the Action taken on it. It is not a program, and it is not a form for a Policy.
 _Avoid_: RACL, Restline, standard
 
 **Specification**:
@@ -15,8 +15,8 @@ The document that defines RACLI, `SPEC.md`.
 _Avoid_: standard, RFC
 
 **Conforming**:
-Of a command line: having a parse under the Specification. Of a CLI or a CLI gateway:
-meeting every requirement the Specification places on it.
+Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
+every MUST the Specification places on it.
 _Avoid_: compliant, valid, RACLI-shaped
 
 ### The command line
@@ -25,6 +25,10 @@ _Avoid_: compliant, valid, RACLI-shaped
 The tokens given to a CLI, not counting the one that names the program.
 _Avoid_: command, argv, arguments, invocation
 
+**Parse**:
+What a conforming command line breaks down into: its Path, its Action and its Flags.
+_Avoid_: AST, parse result, parsed command
+
 **Resource**:
 A thing a CLI holds that an Action can be taken on: a whole Collection, one member of a
 Collection, or the CLI itself.
@@ -32,16 +36,20 @@ _Avoid_: object, entity, target
 
 **Collection**:
 A named set of Resources of one kind, such as `inbox` or `message`. A Collection can sit
-inside a member of another Collection.
+inside a member of another Collection, or inside another Collection.
 _Avoid_: noun, resource type, group, subcommand
 
 **Id**:
-A token that picks one member out of a Collection, such as `bob` in `inbox bob`.
+Text that picks one member out of a Collection, such as `bob` in `inbox bob` or in
+`--to=bob`.
 _Avoid_: name, key, slug
 
+**Segment**:
+One token of a Path: a Collection or an Id.
+_Avoid_: component, part, positional
+
 **Path**:
-The part of a command line that names a Resource: Collections alternating with Ids, starting
-with a Collection.
+The Segments of a command line, which together name a Resource.
 _Avoid_: route, URL, resource name, arguments
 
 **Action**:
@@ -60,21 +68,27 @@ Whoever gives a command line to a CLI or to a CLI gateway.
 _Avoid_: user, client, agent
 
 **CLI gateway**:
-A program that stands between a Caller and a CLI and decides whether each command line is
-run. Authorization standards call this role a Policy Enforcement Point.
+A program that stands between a Caller and a CLI and runs or refuses each command line.
+Authorization standards call this role a Policy Enforcement Point.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
 
 **Principal**:
-The verified identity a CLI gateway attributes a command line to, taken from something the
-Caller cannot choose.
+The verified identity a CLI gateway attributes a command line to.
 _Avoid_: user, agent, identity
 
 **Request**:
-What a decision about a command line is made from: the Principal, which CLI it is for, and
-its Path, Action and Flags.
+What a Decision about a command line is made from: the Principal, which CLI the command line
+is for, and the Parse.
 _Avoid_: query, call, context
 
+**Decision**:
+The answer, run or refuse, that a CLI gateway acts on for one Request.
+_Avoid_: verdict, authorization, result
+
+**Policy**:
+The rules a Decision is made by. RACLI defines no form for one.
+_Avoid_: ACL, permissions, ruleset
+
 **Schema**:
-A description of the command lines one CLI accepts, which a CLI gateway can hold to refuse
-the rest.
+A description of the command lines one CLI accepts.
 _Avoid_: manifest, grammar
