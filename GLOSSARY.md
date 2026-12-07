@@ -1,7 +1,7 @@
 # RACLI
 
 A convention for the shape of a command line, so that a tool outside the CLI can decide who
-may run which command without knowing that CLI.
+may run which command line without knowing that CLI.
 
 ## Language
 
@@ -14,50 +14,67 @@ _Avoid_: RACL, Restline, standard
 The document that defines RACLI, `SPEC.md`.
 _Avoid_: standard, RFC
 
+**Conforming**:
+Of a command line: having a parse under the Specification. Of a CLI or a CLI gateway:
+meeting every requirement the Specification places on it.
+_Avoid_: compliant, valid, RACLI-shaped
+
+### The command line
+
+**Command line**:
+The tokens given to a CLI, not counting the one that names the program.
+_Avoid_: command, argv, arguments, invocation
+
 **Resource**:
-What a Path names and an Action is taken on: a whole Collection, one member of it or, for an
-empty Path, the CLI itself.
+A thing a CLI holds that an Action can be taken on: a whole Collection, one member of a
+Collection, or the CLI itself.
 _Avoid_: object, entity, target
 
 **Collection**:
-A named set of Resources of one kind, written in the singular, such as `inbox` or `message`.
-A Collection can sit inside a member of another Collection.
+A named set of Resources of one kind, such as `inbox` or `message`. A Collection can sit
+inside a member of another Collection.
 _Avoid_: noun, resource type, group, subcommand
 
 **Id**:
-The token that picks one member out of a Collection, such as `bob` in `inbox bob`.
+A token that picks one member out of a Collection, such as `bob` in `inbox bob`.
 _Avoid_: name, key, slug
 
 **Path**:
-The part of a command line that names the Resource acted on: Collections alternating with
-Ids, starting with a Collection. A Path ending in a Collection names that whole Collection,
-one ending in an Id names a single member of it, and an empty Path names the CLI itself.
+The part of a command line that names a Resource: Collections alternating with Ids, starting
+with a Collection.
 _Avoid_: route, URL, resource name, arguments
 
 **Action**:
-The word in a command line that says what is done to the Resource it names, such as `list`,
-`show` or `reply`. RACLI gives no Action a meaning: each CLI chooses its own, and none is
-assumed safe.
+The word in a command line that says what is done to the Resource its Path names, such as
+`list`, `show` or `reply`.
 _Avoid_: verb, method, operation, subcommand
 
 **Flag**:
-A single token after the Action, `--name` or `--name=value`, that carries what a command
-line says beyond its Resource and Action. A name given more than once holds a list.
+A token after the Action that carries what a command line says beyond its Path and Action.
 _Avoid_: option, switch, argument, parameter
 
+### Deciding who may run one
+
+**Caller**:
+Whoever gives a command line to a CLI or to a CLI gateway.
+_Avoid_: user, client, agent
+
 **CLI gateway**:
-A program that stands between a caller and a conforming CLI: it parses the command line,
-asks for a decision, and either runs the command unchanged or refuses it. It is the Policy
-Enforcement Point of authorization standards; whatever decides is the Policy Decision Point.
+A program that stands between a Caller and a CLI and decides whether each command line is
+run. Authorization standards call this role a Policy Enforcement Point.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
 
 **Principal**:
-The verified identity a CLI gateway attributes a command to. It never comes from the command
-line.
+The verified identity a CLI gateway attributes a command line to, taken from something the
+Caller cannot choose.
 _Avoid_: user, agent, identity
 
+**Request**:
+What a decision about a command line is made from: the Principal, which CLI it is for, and
+its Path, Action and Flags.
+_Avoid_: query, call, context
+
 **Schema**:
-A description of one conforming CLI: its Collections, the Actions each allows and the Flags
-each Action takes. A command line has the same meaning with or without one; a Schema only
-gives grounds to refuse a command it does not describe.
-_Avoid_: spec, manifest, grammar (for a Schema)
+A description of the command lines one CLI accepts, which a CLI gateway can hold to refuse
+the rest.
+_Avoid_: manifest, grammar

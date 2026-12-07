@@ -4,11 +4,12 @@ status: accepted
 
 # A command line has one parse, found from its tokens alone
 
-A CLI gateway has to say which Resource and Action a command line names before it can decide
-anything, and it must reach the same reading the CLI does: any gap between the two is where
-a caller gets a refused command through. So the grammar is built to have at most one parse
-that needs no knowledge of the CLI, and a Schema never takes part in parsing. A CLI gateway
-holding a Schema refuses more command lines; it never reads one differently.
+A CLI gateway has to say which Path and Action a command line has before anything can be
+decided, and it must reach the same reading the CLI does: any gap between the two is where a
+Caller gets a refused command line through. So the grammar is built so that a conforming
+command line has exactly one parse, found with no knowledge of the CLI, and a Schema takes
+no part in parsing. A conforming CLI gateway that holds a Schema refuses more command lines
+and reads none differently.
 
 ## Considered options
 
@@ -24,9 +25,6 @@ holding a Schema refuses more command lines; it never reads one differently.
   remove the ambiguity at the cost of `--json true`, and a dropped token would still shift
   every pair after it. `--name` or `--name=value` makes each token parse without looking at
   its neighbours.
-- **A fixed set of Actions with defined meanings** (`list` and `show` free of effects).
-  Rejected for now: a policy that allows Actions by name never needed the meaning, and a
-  Schema can carry it later.
 
 ## Consequences
 
@@ -34,5 +32,5 @@ holding a Schema refuses more command lines; it never reads one differently.
 - An incomplete command line still parses: `inbox` alone is the Action `inbox` on the empty
   Path. The CLI, not the parser, reports it as unknown.
 - Forms such as `--help` do not conform. A CLI may keep them for people typing directly; a
-  CLI gateway refuses them, so a CLI that wants help available through one offers it as an
-  Action.
+  conforming CLI gateway refuses them, so a CLI that wants help available through one offers
+  it as an Action.

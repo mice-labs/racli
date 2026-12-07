@@ -10,10 +10,10 @@ snailbox inbox bob message 3f2a show
 snailbox outbox alice message create --to=bob --subject=hi
 ```
 
-Because every conforming command line has this shape, a program that knows nothing about a
-CLI can still say which Resource a command names and which Action it takes, and so decide
-who may run it. That program, a CLI gateway, is not in this repo; this repo holds only the
-convention.
+Because every conforming command line has this shape, a program that knows nothing else
+about a conforming CLI can still say which Resource a command line names and which Action it
+takes, and so decide who may run it. That program, a CLI gateway, is not in this repo; this
+repo holds only the convention.
 
 - [`SPEC.md`](SPEC.md): the Specification.
 - [`GLOSSARY.md`](GLOSSARY.md): the terms it uses.
