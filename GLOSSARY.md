@@ -1,23 +1,23 @@
-# RACLI
+# URCL
 
 A convention for the shape of a command line, so that a tool outside the CLI can decide who
 may run which command line without knowing that CLI.
 
 ## Language
 
-**RACLI**:
-Resource-Action Command Line Interface: a convention for how a command line names a Resource
+**URCL**:
+Uniform Resource Command Line: an open convention for how a command line names a Resource
 and the Action taken on it. It is not a program, and it is not a form for a Policy.
-_Avoid_: RACL, Restline, standard
+_Avoid_: RACLI, RACL, OCLI, Open CLI, Restline, standard, protocol
 
 **Specification**:
-The document that defines RACLI, `SPEC.md`.
+The document that defines URCL, `SPEC.md`.
 _Avoid_: standard, RFC
 
 **Conforming**:
 Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
 every MUST the Specification places on it.
-_Avoid_: compliant, valid, RACLI-shaped
+_Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
 
@@ -86,7 +86,7 @@ The answer, run or refuse, that a CLI gateway acts on for one Request.
 _Avoid_: verdict, authorization, result
 
 **Policy**:
-The rules a Decision is made by. RACLI defines no form for one.
+The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:

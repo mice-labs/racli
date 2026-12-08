@@ -1,4 +1,4 @@
-# RACLI: Resource-Action Command Line Interface
+# URCL: Uniform Resource Command Line
 
 Status: draft. No CLI gateway has been built against this Specification yet.
 
@@ -10,7 +10,7 @@ What `tool a b --c d` means depends on the program, so a check written against t
 tokens has to guess, and a Caller who wants to get past the check looks for the guess that
 is wrong.
 
-RACLI is a convention that gives a command line one shape: a Path that names a Resource, an
+URCL is a convention that gives a command line one shape: a Path that names a Resource, an
 Action taken on it, and Flags. A program that knows only this Specification can then say
 which Path, Action and Flags a conforming command line has, whatever the CLI; and for a
 conforming CLI (section 4) the Path names a Resource the command line acts on.
@@ -185,11 +185,11 @@ A CLI gateway conforms when it meets every MUST in this section.
 7. It MAY hold a Schema for a CLI and refuse a conforming command line the Schema does not
    describe. It MUST NOT let a Schema change the Parse, and MUST NOT run, on account of a
    Schema, a command line it would otherwise refuse. The Schema format is not yet defined
-   (racli-q1m).
+   (urcl-q1m).
 
 ## 6. Security considerations
 
-### 6.1 What RACLI assumes
+### 6.1 What URCL assumes
 
 The Caller is untrusted: for example an AI model that has read attacker-controlled text and
 will try any command line that gains it access. The CLI and the CLI gateway are trusted, and
@@ -197,7 +197,7 @@ sections 6.3 to 6.5 assume that both conform.
 
 ### 6.2 A format enforces nothing by itself
 
-RACLI makes a command line checkable. It does not make the check unavoidable. If the Caller
+URCL makes a command line checkable. It does not make the check unavoidable. If the Caller
 can run the CLI directly, or reach what the CLI reaches by another route (its database file,
 its server), a CLI gateway decides nothing. A deployment has to make the CLI gateway the
 only route, for instance by running the CLI as an operating-system user the Caller is not.

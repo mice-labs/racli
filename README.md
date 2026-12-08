@@ -1,6 +1,6 @@
-# RACLI
+# URCL
 
-Resource-Action Command Line Interface: a REST-inspired convention for CLIs.
+Uniform Resource Command Line: an open, REST-inspired convention for CLIs.
 
 A conforming command line is a Path that names a Resource, one Action, then Flags:
 
@@ -18,3 +18,6 @@ repo holds only the convention.
 - [`SPEC.md`](SPEC.md): the Specification.
 - [`GLOSSARY.md`](GLOSSARY.md): the terms it uses.
 - [`docs/adr/`](docs/adr/): why it is the way it is.
+
+Anyone may implement the convention. This repo is licensed under
+[Apache-2.0](LICENSE).
