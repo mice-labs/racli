@@ -16,7 +16,8 @@ _Avoid_: standard, RFC
 
 **Conforming**:
 Of a command line: matching the Specification's grammar. Of a CLI or a CLI gateway: meeting
-every MUST the Specification places on it.
+every MUST the Specification places on it. Of a Schema: meeting every rule of the Schema
+format.
 _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
@@ -30,17 +31,21 @@ What a conforming command line breaks down into: its Path, its Action and its Fl
 _Avoid_: AST, parse result, parsed command
 
 **Resource**:
-A thing a CLI holds that an Action can be taken on: a whole Collection, one member of a
+A thing a CLI holds that an Action can be taken on: a whole Collection, one Member of a
 Collection, or the CLI itself.
 _Avoid_: object, entity, target
 
 **Collection**:
 A named set of Resources of one kind, such as `inbox` or `message`. A Collection can sit
-inside a member of another Collection, or inside another Collection.
+inside a Member of another Collection, or inside another Collection.
 _Avoid_: noun, resource type, group, subcommand
 
+**Member**:
+One Resource in a Collection, picked out by an Id.
+_Avoid_: item, element, instance, entry
+
 **Id**:
-Text that picks one member out of a Collection, such as `bob` in `inbox bob` or in
+Text that picks one Member out of a Collection, such as `bob` in `inbox bob` or in
 `--to=bob`.
 _Avoid_: name, key, slug
 
@@ -90,5 +95,5 @@ The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:
-A description of the command lines one CLI accepts.
-_Avoid_: manifest, grammar
+A description of the command lines one CLI accepts, in the format `SCHEMA.md` defines.
+_Avoid_: manifest, grammar, API, interface

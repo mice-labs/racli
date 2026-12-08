@@ -17,8 +17,8 @@ conforming CLI (section 4) the Path names a Resource the command line acts on.
 
 This Specification defines the format of a command line and what a CLI and a CLI gateway
 must do for that format to be relied on. It does not define a form for a Policy, how a
-Decision is made, how a Policy matches Ids, how a Principal is verified, or the format of a
-Schema.
+Decision is made, how a Policy matches Ids, or how a Principal is verified. The format of a
+Schema is defined separately, in [`SCHEMA.md`](SCHEMA.md).
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -131,9 +131,9 @@ A CLI conforms when it meets every MUST in this section.
 1. **Agreement with the Parse.** A CLI MUST read a conforming command line as its Parse
    gives it (section 3.3): the Path names a Resource, the Action is what is done to it, and
    the Flags are as parsed. Which Segments are Collections and which are Ids, and which
-   member of a Collection an Id picks out, is for the CLI to say.
+   Member of a Collection an Id picks out, is for the CLI to say.
 2. **Containment.** A CLI MUST treat each Resource a Path passes through as bounding the
-   next: `inbox bob message 3f2a show` fails when bob's `inbox` has no member with the Id
+   next: `inbox bob message 3f2a show` fails when bob's `inbox` has no Member with the Id
    `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names unless a
    Flag value gives that Resource's Id, as `--to=bob` gives the Id of the `inbox` that
    `outbox alice message create --to=bob` adds to.
@@ -149,7 +149,7 @@ A CLI conforms when it meets every MUST in this section.
    none a meaning: no Action, `list` and `show` included, is defined to leave Resources
    unchanged. `help` and `version`, where a CLI offers them, are Actions like any other
    (`snailbox help`, `snailbox inbox help`, `snailbox version`).
-7. **More than one Id for a member.** A CLI MAY accept more than one Id for the same member
+7. **More than one Id for a Member.** A CLI MAY accept more than one Id for the same Member
    of a Collection, such as a unique prefix of its full Id, in a Path or in a Flag value.
 
 This Specification places no requirement on how a CLI uses its environment, working
@@ -164,10 +164,12 @@ Guidance for CLI authors:
   `outbox alice message create --to=bob`, not `message create --from=alice --to=bob`. A
   Decision made on the Path then covers it without reading any Flag.
 - At any one position in a Path a CLI SHOULD accept either Collections or Ids, not both, so
-  that `user admin show` cannot mean both the member `admin` and a Collection `admin`.
+  that `user admin show` cannot mean both the Member `admin` and a Collection `admin`. A CLI
+  that accepts both at one position cannot have a conforming Schema (`SCHEMA.md`,
+  section 3.2).
 - A Collection SHOULD be named with a singular noun.
-- A CLI SHOULD NOT accept more than one Id for a member (item 7) wherever a Policy is
-  expected to name that member, in a Path or in a Flag value (section 6.3).
+- A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a Policy is
+  expected to name that Member, in a Path or in a Flag value (section 6.3).
 
 ## 5. The CLI gateway
 
@@ -184,8 +186,9 @@ A CLI gateway conforms when it meets every MUST in this section.
    Caller did not choose.
 7. It MAY hold a Schema for a CLI and refuse a conforming command line the Schema does not
    describe. It MUST NOT let a Schema change the Parse, and MUST NOT run, on account of a
-   Schema, a command line it would otherwise refuse. The Schema format is not yet defined
-   (urcl-q1m).
+   Schema, a command line it would otherwise refuse. It MUST NOT refuse or run a command
+   line on account of a Schema that does not conform. The Schema format, and which command
+   lines a Schema describes, are defined in [`SCHEMA.md`](SCHEMA.md).
 
 ## 6. Security considerations
 
@@ -203,20 +206,20 @@ its server), a CLI gateway decides nothing. A deployment has to make the CLI gat
 only route, for instance by running the CLI as an operating-system user the Caller is not.
 How is outside this Specification.
 
-### 6.3 A CLI gateway sees Ids, not members
+### 6.3 A CLI gateway sees Ids, not Members
 
 A CLI gateway cannot look inside the CLI's data, so it has each Id only as written. Where a
-CLI accepts two Ids for one member, that member reaches the CLI gateway as two different
-texts, in a Path or in a Flag value. A Decision that names the member by one Id does not
+CLI accepts two Ids for one Member, that Member reaches the CLI gateway as two different
+texts, in a Path or in a Flag value. A Decision that names the Member by one Id does not
 apply to the other: a Policy that refuses `inbox payments`, or `--to=payments`, does not
-refuse a shorter Id the CLI takes for the same member.
+refuse a shorter Id the CLI takes for the same Member.
 
-A Decision that names only a Resource above the member is unaffected, provided each member
+A Decision that names only a Resource above the Member is unaffected, provided each Member
 the Path passes through down to that Resource has a single Id: containment (section 4,
-item 2) keeps the member inside that Resource whichever of its Ids is used.
+item 2) keeps the Member inside that Resource whichever of its Ids is used.
 
 Hence the guidance in section 4 against a second Id wherever a Policy is expected to name a
-member.
+Member.
 
 ### 6.4 Standard input is not part of the Request
 
