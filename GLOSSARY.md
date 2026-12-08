@@ -37,7 +37,8 @@ _Avoid_: object, entity, target
 
 **Collection**:
 A named set of Resources of one kind, such as `inbox` or `message`. A Collection can sit
-inside a Member of another Collection, or inside another Collection.
+inside a Member of another Collection, or inside another Collection. The CLI itself is the
+outermost Collection, which no Segment names.
 _Avoid_: noun, resource type, group, subcommand
 
 **Member**:

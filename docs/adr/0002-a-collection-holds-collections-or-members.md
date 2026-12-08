@@ -31,6 +31,8 @@ Collections or Ids at one position (section 4).
 - For a conforming CLI that accepts both a Collection and an Id at one position, no
   conforming Schema describes both readings. Its Schema reads that position one way, and the
   command lines that need the other reading are not described.
+- The rule holds for the root, which is a Collection node: the first Segment of every Path a
+  Schema describes is a Collection name, or the first Segment of every one is an Id.
 - All Members of a Collection are described alike. Something offered for one Member only,
   such as the administrators among users, is its own Collection or its own Action.
 - Loosening this later would bring the ambiguity back, so it would need one of the rejected

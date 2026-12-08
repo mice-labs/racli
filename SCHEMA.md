@@ -34,10 +34,10 @@ name and value pair of a JSON object.
 A Schema is a JSON text (RFC 8259) encoded in UTF-8. A Schema can be written in another
 notation, such as YAML, and converted; this document defines only the JSON form.
 
-The Schema is a tree of nodes, each a JSON object. There are six kinds of node: the root, a
-Collection node, a Member node, an Id node, an Action node and a Flag node. Section 3 gives
-the fields each kind can have. A node has no field that says which kind it is: its position
-in the tree decides.
+The Schema is a tree of nodes, each a JSON object. There are five kinds of node: a Collection
+node, a Member node, an Id node, an Action node and a Flag node. The root of the tree is a
+Collection node. Section 3 gives the fields each kind can have. A node has no field that says
+which kind it is: its position in the tree decides.
 
 Where this document compares two strings of a Schema, or calls two field names the same, it
 compares them after JSON unescaping, code point by code point.
@@ -50,17 +50,19 @@ node of that kind; any other field can be left out.
 
 ### 3.1 The root
 
-The root stands for the CLI itself, the Resource an empty Path names.
+The root is a Collection node (section 3.2). It stands for the CLI itself, the outermost
+Collection and the Resource an empty Path names. Its `actions` are those taken on the CLI
+itself, and its `collections` or `member` say what the first Segment of a Path is. Beside the
+fields of a Collection node, the root has these:
 
 | Field | Value | |
 |---|---|---|
 | `urcl-schema` | the string `"0.1"`, the version of this format | required |
 | `cli` | a non-empty string, the CLI's name | required |
 | `version` | a string, the CLI's own version, in whatever form the CLI uses | |
-| `description` | a string | |
-| `actions` | a map of Action nodes, by Action | |
-| `collections` | a map of Collection nodes, by Collection name | |
 | `definitions` | a JSON object | |
+
+No other Collection node has these four fields.
 
 `definitions` is a place to keep values that references point to (section 4). Its contents are
 not part of the tree. No rule in this document but rule 1 of section 5 applies to them,
@@ -167,8 +169,8 @@ or a string in `values` holds none.
 
 ## 4. References
 
-Wherever the tree expects a Collection node, a Member node, an Id node, an Action node or a
-Flag node, a Schema can give a reference to one instead. An object at such a position is a
+Wherever the tree expects a node other than the root, a Schema can give a reference to one
+instead. An object at such a position is a
 reference when it has a `$ref` field. A reference has these fields and no other:
 
 | Field | Value | |
@@ -247,9 +249,9 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 
 1. Start at the root.
 2. Take the Segments of the Path in order. For each:
-   - at the root or at a Member node, fail unless the node's `collections` has a Collection
-     name equal to the Segment; move to that Collection node. The Segment is a Collection;
-   - at a Collection node whose fields include `collections`, do the same;
+   - at a Member node, or at a Collection node whose fields include `collections`, fail
+     unless the node's `collections` has a Collection name equal to the Segment; move to that
+     Collection node. The Segment is a Collection;
    - at a Collection node whose fields include `member`, fail unless the Segment matches the
      `type` of the Member node's Id node; move to the Member node. The Segment is an Id, and
      its Label is that Id node's `label`;
