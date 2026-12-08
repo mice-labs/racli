@@ -95,5 +95,12 @@ The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:
-A description of the command lines one CLI accepts, in the format `SCHEMA.md` defines.
+A description of command lines for one CLI, in the format `SCHEMA.md` defines. It describes a
+command line only when it lists every Collection, Action and Flag the command line uses,
+whatever the CLI itself accepts.
 _Avoid_: manifest, grammar, API, interface
+
+**Label**:
+The word a Schema gives to the Ids at one position in a Path, such as `owner` for `bob` in
+`inbox bob`.
+_Avoid_: name, parameter, variable

@@ -164,9 +164,9 @@ Guidance for CLI authors:
   `outbox alice message create --to=bob`, not `message create --from=alice --to=bob`. A
   Decision made on the Path then covers it without reading any Flag.
 - At any one position in a Path a CLI SHOULD accept either Collections or Ids, not both, so
-  that `user admin show` cannot mean both the Member `admin` and a Collection `admin`. A CLI
-  that accepts both at one position cannot have a conforming Schema (`SCHEMA.md`,
-  section 3.2).
+  that `user admin show` cannot mean both the Member `admin` and a Collection `admin`. A
+  conforming Schema reads each position one way (`SCHEMA.md`, section 3.2), so for a CLI that
+  accepts both, no conforming Schema describes both readings.
 - A Collection SHOULD be named with a singular noun.
 - A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a Policy is
   expected to name that Member, in a Path or in a Flag value (section 6.3).

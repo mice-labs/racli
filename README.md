@@ -16,8 +16,8 @@ takes, and so decide who may run it. That program, a CLI gateway, is not in this
 repo holds only the convention.
 
 - [`SPEC.md`](SPEC.md): the Specification.
-- [`SCHEMA.md`](SCHEMA.md): the format of a Schema, which describes the command lines one CLI
-  accepts.
+- [`SCHEMA.md`](SCHEMA.md): the format of a Schema, a description of command lines for one
+  CLI.
 - [`GLOSSARY.md`](GLOSSARY.md): the terms both use.
 - [`docs/adr/`](docs/adr/): why it is the way it is.
 
