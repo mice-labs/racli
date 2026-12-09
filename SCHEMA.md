@@ -28,9 +28,8 @@ status a CLI refuses with is set by the Specification (section 4).
 A Schema covers the command line only. It says nothing about standard input. How a Schema
 describes what an Action prints is left for a later version (urcl-ezr); the Reserved Flag
 `format` is an ordinary Flag in a Schema ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md)). A
-Schema does not say
-what an Action does: no Action is marked as leaving Resources unchanged, and none is built
-in, `help` and `version` included.
+Schema does not say what an Action does: no Action is marked as leaving Resources unchanged,
+and none is built in, `help` and `version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -127,8 +126,9 @@ appear on different branches of the tree.
 | `repeatable` | `true` or `false`; `false` when left out |
 | `description` | a string |
 
-A Flag whose node has no `type` is given without a value, as `--urgent`. A Flag whose node has
-a `type` is given with a value, as `--state=unread`. No Flag node gives a Flag both forms.
+A Flag whose node has no `type` is given without a value, as `--urgent`. A Flag whose node
+has a `type` is given with a value, as `--state=unread`. No Flag node gives a Flag both
+forms.
 
 A Schema states no default for a Flag and no rule that involves two Flags, such as "exactly
 one of these".

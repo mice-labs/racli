@@ -138,10 +138,10 @@ A CLI conforms when it meets every MUST in this section.
    the Flags are as parsed. Which Segments are Collections and which are Ids, and which
    Member of a Collection an Id picks out, is for the CLI to say.
 2. **Containment.** A CLI MUST treat each Resource a Path passes through as bounding the
-   next: `inbox bob message 3f2a show` fails when bob's `inbox` has no Member with the Id
-   `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names unless a
-   Flag value gives that Resource's Id, as `--to=bob` gives the Id of the `inbox` that
-   `outbox alice message create --to=bob` adds to.
+   next: `inbox bob message 3f2a show` is refused when bob's `inbox` has no Member with the
+   Id `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names
+   unless a Flag value gives that Resource's Id, as `--to=bob` gives the Id of the `inbox`
+   that `outbox alice message create --to=bob` adds to.
 3. **Literal values.** A CLI MUST NOT treat a Flag value as the location of something
    outside its own Resources that it then reads, such as a file path or a URL. A value MAY
    be the Id of one of the CLI's Resources, as in `--to=bob`. A CLI that takes input too
@@ -169,21 +169,22 @@ The exit statuses:
 - **1**: failed, with nothing more said.
 - **2**: refused: the command line does not conform, or its Action or Flags are not ones the
   Resource its Path names takes, such as an unknown Action, an unknown Flag, or a Flag value
-  that is of the wrong form or missing. This holds whether or not the CLI refuses by a
-  Schema.
+  that is of the wrong form or missing, and every refusal of `format`
+  ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2). This holds whether or not the CLI
+  refuses by a Schema.
 - **3**: refused: the Path names no Resource, as with an unknown Collection, an Id of the
   wrong form, or an Id that picks out no Member. A CLI MAY exit with 3 where it would exit
   with 4 or 5, to hide that a Resource exists from a Caller that may not know of it, as HTTP
   allows 404 in place of 403. 3 then means the Path names no Resource that this Caller may
-  know about. A CLI that hides a Resource this way exits with 3 for it whatever the Action
-  and Flags are, and does not give the Resource away on standard error.
+  know about. A CLI that hides a Resource this way MUST exit with 3 for it whatever the
+  Action and Flags are, and MUST NOT give the Resource away on standard error.
 - **4**: refused: the Caller is not identified.
 - **5**: refused: the Caller is not permitted.
 - **6**: refused: the Caller is rate limited.
 - **7 to 63**: kept for URCL. A CLI MUST NOT exit with any of them.
 - **64 to 125**: failed, with the meaning the CLI gives each.
-- **126 to 255**: never chosen by a CLI. A Caller can treat them as 1, and a Caller that
-  gets no exit status at all is in the same position as after 1.
+- **126 to 255**: a CLI MUST NOT choose any of them. A Caller can treat them as 1, and a
+  Caller that gets no exit status at all is in the same position as after 1.
 
 The rules:
 

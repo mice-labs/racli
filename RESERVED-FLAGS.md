@@ -61,16 +61,17 @@ standard output:
 - `--format=`, with an empty value;
 - `format` given more than once.
 
-Where the Path names no Resource, the exit status is 3 instead, as the Path is judged first
-(Specification, section 4).
+The Path is judged before `format` (Specification, section 4): where the Path names no
+Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal, and
+section 3.3 still applies to it.
 
 ### 3.3 Standard output
 
 Where `format` is given and not refused, the CLI MUST write standard output in that format.
 
-- For `json` and `yaml`, standard output MUST be either empty or exactly one document in that
-  format, whatever the exit status. On exit status 0, that document is the result of the
-  command line.
+- For `json` and `yaml`, standard output MUST be either empty or exactly one document in
+  that format, whatever the exit status. On exit status 0, that document is the result of
+  the command line.
 - For a value of the CLI's own, the CLI says what standard output holds.
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
@@ -83,6 +84,10 @@ section 4, item 5 of the Specification is outside this document.
 ### 3.4 `format` in a Schema
 
 In a Schema ([`SCHEMA.md`](SCHEMA.md)), `format` is an ordinary Flag of type `enum`, whose
-`values` are those the Action offers, and has no exemption from the rules of that format. A CLI
-that refuses by a Schema which lists no Flag `format` on an Action refuses `format` there,
-with exit status 2.
+`values` are those the Action offers, and has no exemption from the rules of the Schema
+format. A CLI that refuses by a Schema which lists no Flag `format` on an Action refuses
+`format` there, with exit status 2.
+
+A Schema may mark `format` as `repeatable`, as it may any Flag. A CLI MUST still refuse
+`format` given more than once (section 3.2), as any CLI may refuse a command line its Schema
+describes.

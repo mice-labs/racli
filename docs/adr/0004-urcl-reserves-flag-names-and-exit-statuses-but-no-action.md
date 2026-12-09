@@ -7,10 +7,10 @@ status: accepted
 A Caller that knows URCL but not the CLI should be able to ask for output it can parse, and
 to tell from the exit status whether a command line was carried out. So URCL reserves a Flag
 name, `format`, and gives every exit status a meaning, leaving those of 64 to 125 to the
-CLI. It still
-reserves no Action: an Action says what is done to a Resource, and URCL gives no Action a
-meaning so that no program reads one as leaving Resources unchanged. `format` and the exit
-statuses say nothing about what is done; they are about how the CLI answers the Caller.
+CLI. It still reserves no Action: an Action says what is done to a Resource, and URCL gives
+no Action a meaning so that no program reads one as leaving Resources unchanged. `format`
+and the exit statuses say nothing about what is done; they are about how the CLI answers the
+Caller.
 
 A Reserved Flag serves the Caller, not a Decision. A reserved meaning is never a reason to
 permit a command line that would be refused without it. That rules out Flags such as
@@ -19,7 +19,15 @@ every CLI meaning it, and a CLI that did not would change Resources under it.
 
 `format` takes a value, `--format=json`, so that one Flag covers every format, and a CLI may
 offer values of its own. A CLI need not offer `format`, or any one value of it, but where it
-offers the Flag it gives it no other meaning and selects the format by no other Flag.
+offers the Flag it gives it no other meaning. Whether or not it offers `format`, a CLI
+selects the format of standard output by no other Flag, so that a Caller never meets a
+second way of choosing it.
+
+A command line that does not conform has no Parse in which to find `format`, so the design
+first said that such a line writes nothing to standard output. That would forbid output for
+the other forms a CLI MAY accept (Specification, section 4, item 5), such as `--help`, which
+are outside the Reserved Flags. So the rule binds refusals only: a CLI that refuses a
+command line that does not conform writes nothing to standard output.
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -36,10 +44,10 @@ New Reserved Flags, reserved values and exit statuses come only with a new versi
 Specification, and no namespace is set aside for them. The Specification has no version of
 its own yet (urcl-ypp).
 
-A CLI gateway is a CLI ([ADR 0003](0003-authorization-is-a-layer-built-on-urcl.md)). One that
-passes on a status from 2 to 6 vouches that no Resource was changed, so it relies on the CLI
-behind it to conform; in front of a CLI it does not trust to, it maps the statuses itself or
-exits with 1.
+A CLI gateway is a CLI ([ADR 0003](0003-authorization-is-a-layer-built-on-urcl.md)). One
+that passes on a status from 2 to 6 vouches that no Resource was changed, so it relies on
+the CLI behind it to conform; in front of a CLI it does not trust to, it maps the statuses
+itself or exits with 1.
 
 ## Considered options
 
@@ -47,9 +55,9 @@ exits with 1.
   need a Flag of its own, and a CLI could not offer a format URCL does not name.
 - **`--accept`, after HTTP's `Accept` header.** Rejected because it names media types and a
   preference order, which a command line does not need, and `format` reads plainly.
-- **Make offering `format=json` a MUST.** Rejected for now: an Action that only streams has
-  no single JSON document to give. Whether offering `format` becomes a MUST is left to
-  urcl-ezr.
+- **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
+  has no single JSON document to give. Whether offering `format` becomes a MUST is left for
+  later (urcl-ezr).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
   the ones such CLIs already use. 64 to 125 stay with the CLI, so a CLI that uses
@@ -73,4 +81,4 @@ exits with 1.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
 - How a Schema describes output, streams of values, what standard output holds on a non-zero
-  status, and a status for a partly completed Action are left to urcl-ezr.
+  status, and a status for a partly completed Action are left for later (urcl-ezr).

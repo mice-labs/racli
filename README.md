@@ -21,7 +21,7 @@ convention, not any program that uses it.
   every CLI.
 - [`SCHEMA.md`](SCHEMA.md): the format of a Schema, a description of command lines for one
   CLI.
-- [`GLOSSARY.md`](GLOSSARY.md): the terms both use.
+- [`GLOSSARY.md`](GLOSSARY.md): the terms these documents use.
 - [`docs/adr/`](docs/adr/): why it is the way it is.
 
 Anyone may implement the convention. This repo is licensed under
