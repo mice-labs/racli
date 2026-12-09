@@ -22,6 +22,14 @@ _Avoid_: compliant, valid, URCL-shaped
 
 ### The command line
 
+**CLI**:
+A program that is given a command line and runs it or refuses it.
+_Avoid_: tool, command, binary, app
+
+**Refuse**:
+Of a CLI or a CLI gateway: to decline a command line without changing any Resource.
+_Avoid_: reject, deny, block, fail
+
 **Command line**:
 The tokens given to a CLI, not counting the one that names the program.
 _Avoid_: command, argv, arguments, invocation
@@ -66,6 +74,11 @@ _Avoid_: verb, method, operation, subcommand
 A token after the Action that carries what a command line says beyond its Path and Action.
 _Avoid_: option, switch, argument, parameter
 
+**Reserved Flag**:
+A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI need not
+offer it.
+_Avoid_: standard flag, standardized flag, common flag, global flag, header
+
 ### Deciding who may run one
 
 **Caller**:
@@ -73,8 +86,9 @@ Whoever gives a command line to a CLI or to a CLI gateway.
 _Avoid_: user, client, agent
 
 **CLI gateway**:
-A program that stands between a Caller and a CLI and runs or refuses each command line.
-Authorization standards call this role a Policy Enforcement Point.
+A CLI that stands between a Caller and another CLI, and runs or refuses each command line
+given for it. One that does so by a Decision is what authorization standards call a Policy
+Enforcement Point.
 _Avoid_: gateway (alone), API gateway, middleware, interpreter, enforcer, wrapper, shim, proxy
 
 **Principal**:
