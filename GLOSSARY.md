@@ -31,14 +31,13 @@ What a conforming command line breaks down into: its Path, its Action and its Fl
 _Avoid_: AST, parse result, parsed command
 
 **Resource**:
-A thing a CLI holds that an Action can be taken on: a whole Collection, one Member of a
-Collection, or the CLI itself.
+A thing an Action can be taken on: a whole Collection or one Member of a Collection.
 _Avoid_: object, entity, target
 
 **Collection**:
-A named set of Resources of one kind, such as `inbox` or `message`. A Collection can sit
-inside a Member of another Collection, or inside another Collection. The CLI itself is the
-outermost Collection, which no Segment names.
+A set of Resources, such as `inbox` or `message`. A Segment names it, except for the
+outermost Collection, which is the CLI itself. A Collection can sit inside a Member of
+another Collection, or inside another Collection.
 _Avoid_: noun, resource type, group, subcommand
 
 **Member**:
@@ -96,9 +95,7 @@ The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:
-A description of command lines for one CLI, in the format `SCHEMA.md` defines. It describes a
-command line only when it lists every Collection, Action and Flag the command line uses,
-whatever the CLI itself accepts.
+A description of command lines for one CLI, in the format `SCHEMA.md` defines.
 _Avoid_: manifest, grammar, API, interface
 
 **Label**:

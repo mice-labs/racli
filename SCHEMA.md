@@ -7,7 +7,9 @@ Status: draft. No tool has been built against this format yet.
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPEC.md)) gives
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
 knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments of
-a Path are Collections and which are Ids.
+a Path are Collections and which are Ids. A Schema can be used to refuse command lines it
+does not describe (Specification, section 5), to document a CLI, and to generate code that
+builds or checks its command lines.
 
 This document defines three things:
 
@@ -21,7 +23,7 @@ state of the documents its references identify (section 5). Who writes a Schema,
 program obtains one, and when a program reads or checks one are outside this document. What a
 CLI gateway may do with a Schema is in section 5 of the Specification.
 
-A Schema describes the command line only. It does not describe standard input. What an Action
+A Schema covers the command line only. It says nothing about standard input. What an Action
 prints and its exit status are left for a later version (urcl-ezr). A Schema does not say
 what an Action does: no Action is marked as leaving Resources unchanged, and none is built
 in, `help` and `version` included.
@@ -83,8 +85,8 @@ a Collection is therefore a Collection name or an Id, decided by the Schema alon
 
 ### 3.3 A Member node and its Id node
 
-A Member node stands for every Member of its Collection alike. A Schema cannot describe one
-Member differently from another.
+A Member node stands for every Member of its Collection alike. A Schema cannot give one
+Member an Action or a Collection that another lacks.
 
 | Field | Value | |
 |---|---|---|
@@ -92,7 +94,7 @@ Member differently from another.
 | `actions` | a map of Action nodes, by Action, for Actions taken on one Member | |
 | `collections` | a map of Collection nodes, by Collection name, for the Collections inside a Member | |
 
-An Id node describes the Segment that picks the Member out.
+An Id node stands for the Segment that picks the Member out.
 
 | Field | Value | |
 |---|---|---|
@@ -101,8 +103,8 @@ An Id node describes the Segment that picks the Member out.
 | `values` | the values of an `enum` (section 3.6) | |
 | `description` | a string | |
 
-No Id node has the same `label` as the Id node of a Member node it sits inside: along any one
-Path, each Label appears once. The same Label can appear on different branches of the tree.
+From the root down to any node, no two Id nodes have the same `label`. The same `label` can
+appear on different branches of the tree.
 
 ### 3.4 An Action node
 
@@ -122,7 +124,7 @@ Path, each Label appears once. The same Label can appear on different branches o
 | `description` | a string |
 
 A Flag whose node has no `type` is given without a value, as `--json`. A Flag whose node has
-a `type` is given with a value, as `--state=unread`. No Flag is described in both forms.
+a `type` is given with a value, as `--state=unread`. No Flag node gives a Flag both forms.
 
 A Schema states no default for a Flag and no rule that involves two Flags, such as "exactly
 one of these".
@@ -150,22 +152,21 @@ So `20`, `0` and `-5` match, and `007`, `+5`, `-0`, `1.0`, `2e3` and an empty va
 Each integer has exactly one spelling.
 
 A node has `values` when its `type` is `enum`, and only then. `values` is a JSON array of one
-or more strings, no two of them the same. A value matches when its octets equal the UTF-8
-encoding of one of them, with no normalisation.
+or more strings, no two of them the same. None of them holds an unpaired surrogate, which a
+JSON string can hold but which has no UTF-8 encoding. A value matches when its octets equal
+the UTF-8 encoding of one of them, with no normalisation.
 
 A Segment is never empty and never starts with `-` (Specification, section 3.1), so as the
 type of an Id node, an integer type matches no negative number and an `enum` matches no such
 string.
 
-### 3.7 Names
+### 3.7 Names and Labels
 
-- An Action, a Flag name and an Id node's `label` each match `name` in the Specification's
-  grammar: a lowercase letter, then lowercase letters, digits and `-`.
-- A Collection name is any string that is not empty and does not start with `-`. It is
-  compared with a Segment octet for octet, in its UTF-8 encoding, with no normalisation.
-
-A JSON string can hold an unpaired surrogate, which has no UTF-8 encoding. A Collection name
-or a string in `values` holds none.
+- An Action, a Flag name and a Label each match `name` in the Specification's grammar: a
+  lowercase letter, then lowercase letters, digits and `-`.
+- A Collection name is any string that is not empty, does not start with `-` and holds no
+  unpaired surrogate (section 3.6). It is compared with a Segment octet for octet, in its
+  UTF-8 encoding, with no normalisation.
 
 ## 4. References
 
@@ -198,7 +199,13 @@ resolve when:
 - its fragment, once decoded, is not a JSON Pointer;
 - its `$ref` is not a same-document reference and the document holding it was not read from
   a URI, so there is nothing to resolve it against;
-- it leads back to itself through references alone.
+- following it leads only to further references and never to a value that is not one, as
+  with either of these two:
+
+  ```
+  "a": { "$ref": "#/definitions/b" },
+  "b": { "$ref": "#/definitions/a" }
+  ```
 
 The resolved tree is the Schema's tree with every reference replaced by its referenced value.
 Where the reference has a `description`, it replaces the `description` of the referenced
@@ -224,9 +231,9 @@ A Schema conforms when all of these hold:
    section 3 states. The kind is the one its position expects, whether the node was written in
    place or came from a reference.
 5. In the resolved tree:
-   - every name follows section 3.7;
+   - every Action, Flag name, Label and Collection name follows section 3.7;
    - no Collection node has both `collections` and `member` (section 3.2);
-   - each Label appears once along any one Path (section 3.3);
+   - from the root down to any node, no two Id nodes have the same `label` (section 3.3);
    - a node has `values` exactly when its `type` is `enum`, and its `values` are as
      section 3.6 states.
 6. The resolved tree is finite: no reference is reached again from inside its own referenced
@@ -271,7 +278,8 @@ the Schema does not list is not described, whatever the CLI itself accepts.
 
 Step 2 is also what the Schema says each Segment of a described command line is: a
 Collection, or an Id with its Label, and never both. A `description` takes no part in the
-procedure, so changing one never changes which command lines a Schema describes.
+procedure, so two conforming Schemas that differ only in their `description` fields describe
+the same command lines.
 
 ## 7. Example
 
@@ -380,7 +388,8 @@ or configured.
 
 ### 8.2 A Schema is not checked against its CLI
 
-Whether a Schema conforms is a matter of the document alone. Nothing in it shows whether the
-CLI reads a command line the way the Schema does. What a Schema says a Segment is holds only
+Whether a Schema conforms depends on its own document and the documents its references
+identify (section 5), and not on the CLI. Nothing in them shows whether the CLI reads a
+command line the way the Schema does. What a Schema says a Segment is holds only
 where the CLI reads that Segment the same way, as section 6.6 of the Specification says of
 the CLI's other duties.
