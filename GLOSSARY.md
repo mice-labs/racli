@@ -1,7 +1,9 @@
 # URCL
 
-A convention for the shape of a command line, so that a tool outside the CLI can decide who
-may run which command line without knowing that CLI.
+A convention that gives a command line one shape, so that a program that knows only the
+Specification can say which Resource a command line names and which Action it takes,
+whatever the CLI. Deciding who may run a command line is one thing this makes possible, and
+is for a layer built on URCL to define, not the Specification.
 
 ## Language
 

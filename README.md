@@ -10,10 +10,11 @@ snailbox inbox bob message 3f2a show
 snailbox outbox alice message create --to=bob --subject=hi
 ```
 
-Because every conforming command line has this shape, a program that knows nothing else
-about a conforming CLI can still say which Resource a command line names and which Action it
-takes, and so decide who may run it. That program, a CLI gateway, is not in this repo; this
-repo holds only the convention.
+Because every conforming command line has this shape, a program that knows only the
+Specification can say which Resource a command line names and which Action it takes,
+whatever the CLI. Deciding who may run a command line is one thing this makes possible, and
+is for a layer built on URCL to define, not the Specification. This repo holds only the
+convention, not any program that uses it.
 
 - [`SPEC.md`](SPEC.md): the Specification.
 - [`SCHEMA.md`](SCHEMA.md): the format of a Schema, a description of command lines for one

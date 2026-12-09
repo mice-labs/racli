@@ -1,24 +1,26 @@
 # URCL: Uniform Resource Command Line
 
-Status: draft. No CLI gateway has been built against this Specification yet.
+Status: draft. No CLI has been built against this Specification yet.
 
 ## 1. Introduction
 
-A program in front of a REST service can decide who may do what, because every HTTP request
-has the same shape: a method and a resource identifier. A command line has no such shape.
-What `tool a b --c d` means depends on the program, so a check written against the raw
-tokens has to guess, and a Caller who wants to get past the check looks for the guess that
-is wrong.
+Every HTTP request has the same shape: a method and a resource identifier. A program that
+knows only HTTP can say which resource a request names and what it does to it, whatever the
+service. A command line has no such shape. What `tool a b --c d` means depends on the
+program, so a program reading the raw tokens has to guess.
 
 URCL is a convention that gives a command line one shape: a Path that names a Resource, an
 Action taken on it, and Flags. A program that knows only this Specification can then say
-which Path, Action and Flags a conforming command line has, whatever the CLI; and for a
-conforming CLI (section 4) the Path names a Resource the command line acts on.
+which Resource a command line names and which Action it takes, whatever the CLI: it finds
+the Path, Action and Flags of a conforming command line, and for a conforming CLI
+(section 4) the Path names a Resource the command line acts on.
 
-This Specification defines the format of a command line and what a CLI and a CLI gateway
-must do for that format to be relied on. It does not define a form for a Policy, how a
-Decision is made, how a Policy matches Ids, or how a Principal is verified. The format of a
-Schema is defined separately, in [`SCHEMA.md`](SCHEMA.md).
+Deciding who may run a command line is one thing this makes possible. It is for a layer
+built on URCL to define, as OAuth is built on HTTP, and not for this Specification.
+
+This Specification defines the format of a command line and what a CLI must do for that
+format to be relied on; a CLI gateway is a CLI (section 5). The format of a Schema is
+defined separately, in [`SCHEMA.md`](SCHEMA.md).
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -27,8 +29,8 @@ Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted as described
 in RFC 2119 and RFC 8174 when, and only when, they appear in capitals.
 
-Each requirement binds a CLI or a CLI gateway. A command line is not bound: it conforms or
-it does not.
+Each requirement binds a CLI, a CLI gateway included. A command line is not bound: it
+conforms or it does not.
 
 ## 3. The command line
 
@@ -144,7 +146,7 @@ A CLI conforms when it meets every MUST in this section.
 4. **Reach.** Everything a CLI lets a Caller read or change in a Resource MUST be available
    through a conforming command line.
 5. **Other forms.** A CLI MAY also accept command lines that do not conform, such as
-   `--help`. Section 5 makes those unavailable through a conforming CLI gateway.
+   `--help`. A program that knows only this Specification finds no Parse in them.
 6. **Actions.** A CLI chooses its own Actions. This Specification reserves none and gives
    none a meaning: no Action, `list` and `show` included, is defined to leave Resources
    unchanged. `help` and `version`, where a CLI offers them, are Actions like any other
@@ -153,90 +155,54 @@ A CLI conforms when it meets every MUST in this section.
    of a Collection, such as a unique prefix of its full Id, in a Path or in a Flag value.
 
 This Specification places no requirement on how a CLI uses its environment, working
-directory or configuration; section 5 binds the CLI gateway instead.
+directory or configuration.
 
-Guidance for CLI authors:
+A program that knows only this Specification can read the Path and the Action of a command
+line, but not what a Flag means. So what such a program needs to tell apart belongs in the
+Path and the Action. Guidance for CLI authors:
 
-- Anything that might need to be permitted separately SHOULD be its own Action, not a Flag
-  value: `delivery 3f2a archive`, not `delivery 3f2a update --state=archived`.
+- Anything a program outside the CLI might need to tell apart SHOULD be its own Action, not
+  a Flag value: `delivery 3f2a archive`, not `delivery 3f2a update --state=archived`.
 - Whoever the Caller acts as SHOULD be given by an Id in the Path, not by a Flag:
   `inbox bob message list`, not `inbox list --as=bob`; and
   `outbox alice message create --to=bob`, not `message create --from=alice --to=bob`. A
-  Decision made on the Path then covers it without reading any Flag.
+  program that reads only the Path then sees it.
 - At any one position in a Path a CLI SHOULD accept either Collections or Ids, not both, so
   that `user admin show` cannot mean both the Member `admin` and a Collection `admin`. A
   conforming Schema reads each position one way ([`SCHEMA.md`](SCHEMA.md), section 3.2), so
   for a CLI that accepts both, no conforming Schema describes both readings.
 - A Collection SHOULD be named with a singular noun.
-- A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a Policy is
-  expected to name that Member, in a Path or in a Flag value (section 6.3).
+- A CLI SHOULD NOT accept more than one Id for a Member (item 7) wherever a program outside
+  the CLI is expected to name that Member, in a Path or in a Flag value: such a program has
+  each Id only as written, so two Ids for one Member reach it as two different texts.
 
 ## 5. The CLI gateway
 
-A CLI gateway conforms when it meets every MUST in this section.
-
-1. It MUST parse a command line by section 3 and MUST refuse one that does not conform.
-2. It MUST NOT use a Schema, or any other knowledge of the CLI, to parse.
-3. It MUST attribute each command line to a Principal that the command line did not supply.
-4. It MUST make the whole Request available to the Decision: the Principal, which CLI the
-   command line is for, and the Parse. How it learns which CLI a command line is for, and
-   how the Decision is made, are outside this Specification.
-5. When it runs a command line, it MUST pass the tokens to the CLI unchanged.
-6. It MUST run the CLI with an environment, working directory and configuration that the
-   Caller did not choose.
-7. It MAY hold a Schema for a CLI and refuse a conforming command line the Schema does not
-   describe. It MUST NOT let a Schema change the Parse, and MUST NOT run, on account of a
-   Schema, a command line it would otherwise refuse. It MUST NOT refuse or run a command
-   line on account of a Schema that does not conform. The Schema format, and which command
-   lines a Schema describes, are defined in [`SCHEMA.md`](SCHEMA.md).
+A CLI gateway is another CLI in front of a CLI, as an HTTP gateway is another server in
+front of a server. It MAY change the tokens it passes on, and what the CLI behind it prints
+and exits with. It is a CLI, so all of section 4 binds it for the Resources it gives access
+to, whether it meets those duties itself or relies on the CLI behind it. A conforming CLI
+gateway can therefore stand in front of a CLI that does not conform.
 
 ## 6. Security considerations
 
 ### 6.1 What URCL assumes
 
 The Caller is untrusted: for example an AI model that has read attacker-controlled text and
-will try any command line that gains it access. The CLI and the CLI gateway are trusted, and
-sections 6.3 to 6.5 assume that both conform.
+will try any command line it is led to. A CLI, a CLI gateway included, is trusted, and
+section 6.2 assumes that it conforms.
 
-### 6.2 A format enforces nothing by itself
+### 6.2 Literal values keep the CLI from being a confused deputy
 
-URCL makes a command line checkable. It does not make the check unavoidable. If the Caller
-can run the CLI directly, or reach what the CLI reaches by another route (its database file,
-its server), a CLI gateway decides nothing. A deployment has to make the CLI gateway the
-only route, for instance by running the CLI as an operating-system user the Caller is not.
-How is outside this Specification.
+A CLI can run with rights its Caller lacks, as when it stands behind a CLI gateway. A Flag
+value the CLI opened as a file would let the Caller read whatever the CLI can read; section
+4, item 3 forbids it.
 
-### 6.3 A CLI gateway sees Ids, not Members
+### 6.3 Nothing in a command line shows whether a CLI conforms
 
-A CLI gateway cannot look inside the CLI's data, so it has each Id only as written. Where a
-CLI accepts two Ids for one Member, that Member reaches the CLI gateway as two different
-texts, in a Path or in a Flag value. A Decision that names the Member by one Id does not
-apply to the other: a Policy that refuses `inbox payments`, or `--to=payments`, does not
-refuse a shorter Id the CLI takes for the same Member.
-
-A Decision that names only a Resource above the Member is unaffected, provided each Member
-the Path passes through down to that Resource has a single Id: containment (section 4,
-item 2) keeps the Member inside that Resource whichever of its Ids is used.
-
-Hence the guidance in section 4 against a second Id wherever a Policy is expected to name a
-Member.
-
-### 6.4 Standard input is not part of the Request
-
-A Decision can depend on Flags, so it can limit who a message is sent to when the recipients
-are given in Flag values, as far as the CLI accepts a single Id for each (section 6.3).
-Standard input is not in the Request, so a Decision cannot limit what a body read from
-standard input says.
-
-### 6.5 Literal values keep the CLI from being a confused deputy
-
-Behind a CLI gateway the CLI usually runs with rights the Caller lacks. A Flag value the CLI
-opened as a file would let the Caller read whatever the CLI can read; section 4, item 3
-forbids it.
-
-### 6.6 What a CLI gateway cannot verify
-
-Section 4 binds the CLI, and nothing in a command line shows whether a CLI keeps to it. In
-front of a CLI that breaks containment, or reads Flag values as file paths, a conforming CLI
-gateway still parses, refuses and attributes as section 5 requires, but sections 6.3 to 6.5
-no longer hold.
+Section 4 binds every CLI, and nothing in a command line shows whether a CLI keeps to it. A
+CLI gateway is no exception: in front of a CLI that breaks containment, or reads Flag values
+as file paths, a CLI gateway conforms only if it keeps to section 4 itself, and a program
+that sees only the command line cannot tell whether it does. Where a CLI does not conform,
+the Path of a conforming command line need not name the Resource it acts on, and section 6.2
+no longer holds.
