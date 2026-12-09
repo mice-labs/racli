@@ -24,8 +24,8 @@ meets them itself or relies on the CLI behind it.
 - **Keep the CLI gateway's duties in the Specification.** Rejected because they bind every
   CLI gateway to authorization, and a CLI gateway that only adapts a CLI could not conform.
 - **Bind a CLI gateway to pass the tokens unchanged.** Rejected because a CLI gateway in
-  front of a CLI that does not conform has to rewrite them, and building such a shim is
-  legitimate.
+  front of a CLI that does not conform has to rewrite them, and building such a CLI gateway
+  is legitimate.
 
 ## Consequences
 
@@ -40,4 +40,5 @@ meets them itself or relies on the CLI behind it.
   are written nowhere; they stay in git history. Accepted because URCL has no downstreams
   (urcl-ler).
 - The glossary keeps Principal, Request, Decision and Policy until the layer's document takes
-  them, because ADR 0002 and the glossary's own entry for URCL still use Policy.
+  them, because this ADR uses Principal, Request and Decision, the glossary's entry for CLI
+  gateway uses Decision, and ADR 0002 and the glossary's entry for URCL use Policy.

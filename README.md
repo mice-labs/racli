@@ -13,7 +13,7 @@ snailbox outbox alice message create --to=bob --subject=hi
 Because every conforming command line has this shape, a program that knows only the
 Specification can say which Resource a command line names and which Action it takes,
 whatever the CLI. Deciding who may run a command line is one thing this makes possible, and
-is defined by a layer built on URCL, not by the Specification. This repo holds only the
+is for a layer built on URCL to define, not the Specification. This repo holds only the
 convention, not any program that uses it.
 
 - [`SPEC.md`](SPEC.md): the Specification.

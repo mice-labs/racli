@@ -1,6 +1,6 @@
 # URCL: Uniform Resource Command Line
 
-Status: draft. No CLI gateway has been built against this Specification yet.
+Status: draft. No CLI has been built against this Specification yet.
 
 ## 1. Introduction
 
@@ -15,8 +15,8 @@ which Resource a command line names and which Action it takes, whatever the CLI:
 the Path, Action and Flags of a conforming command line, and for a conforming CLI
 (section 4) the Path names a Resource the command line acts on.
 
-Deciding who may run a command line is one thing this makes possible. It is defined by a
-layer built on URCL, as OAuth is built on HTTP, and not by this Specification.
+Deciding who may run a command line is one thing this makes possible. It is for a layer
+built on URCL to define, as OAuth is built on HTTP, and not for this Specification.
 
 This Specification defines the format of a command line and what a CLI must do for that
 format to be relied on; a CLI gateway is a CLI (section 5). The format of a Schema is
