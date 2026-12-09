@@ -4,13 +4,13 @@ status: accepted
 
 # URCL reserves Flag names and exit statuses, but no Action
 
-A Caller that knows URCL but not the CLI should be able to ask for output it can parse, and
-to tell from the exit status whether a command line was carried out. So URCL reserves a Flag
-name, `format`, and gives every exit status a meaning, leaving those of 64 to 125 to the
-CLI. It still reserves no Action: an Action says what is done to a Resource, and URCL gives
-no Action a meaning so that no program reads one as leaving Resources unchanged. `format`
-and the exit statuses say nothing about what is done; they are about how the CLI answers the
-Caller.
+A Caller that knows URCL but not the CLI should be able to ask for output it can parse,
+where the Action offers such a format, and to tell from the exit status whether a command
+line was carried out. So URCL reserves a Flag name, `format`, and gives every exit status a
+meaning, leaving those of 64 to 125 to the CLI. It still reserves no Action: an Action says
+what is done to a Resource, and URCL gives no Action a meaning so that no program reads one
+as leaving Resources unchanged. `format` and the exit statuses say nothing about what is
+done; they are about how the CLI answers the Caller.
 
 A Reserved Flag serves the Caller, not a Decision. A reserved meaning is never a reason to
 permit a command line that would be refused without it. That rules out Flags such as

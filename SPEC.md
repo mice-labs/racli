@@ -15,7 +15,8 @@ which Resource a command line names and which Action it takes, whatever the CLI:
 the Path, Action and Flags of a conforming command line, and for a conforming CLI
 (section 4) the Path names a Resource the command line acts on. URCL also gives a CLI one
 way of answering, so that such a program can say from the exit status of a conforming CLI
-whether a command line was carried out, and can ask for output it can parse.
+whether a command line was carried out, and, where the Action offers a format it can parse,
+can ask for output in that format.
 
 Deciding who may run a command line is one thing this makes possible. It is for a layer
 built on URCL to define, as OAuth is built on HTTP, and not for this Specification.
@@ -183,7 +184,7 @@ The exit statuses:
 - **6**: refused: the Caller is rate limited.
 - **7 to 63**: kept for URCL. A CLI MUST NOT exit with any of them.
 - **64 to 125**: failed, with the meaning the CLI gives each.
-- **126 to 255**: a CLI MUST NOT choose any of them. A Caller can treat them as 1, and a
+- **126 to 255**: a CLI MUST NOT choose any of them. A Caller treats them as 1, and a
   Caller that gets no exit status at all is in the same position as after 1.
 
 The rules:

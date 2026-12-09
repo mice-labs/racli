@@ -20,7 +20,9 @@ permit a command line that would be refused without it, so URCL reserves no Flag
 `--dry-run`, whose meaning would be a reason to permit one.
 
 A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
-here.
+here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
+Flag selects the format (section 3.1) and that `format` is refused with exit status 2 and
+nothing on standard output (section 3.2).
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -62,8 +64,9 @@ standard output:
 - `format` given more than once.
 
 The Path is judged before `format` (Specification, section 4): where the Path names no
-Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal, and
-section 3.3 still applies to it.
+Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal. Where
+`format` is one the list above refuses, such as `--format=xml` on an Action that does not
+offer `xml`, the CLI MUST write nothing to standard output; otherwise section 3.3 applies.
 
 ### 3.3 Standard output
 
