@@ -7,9 +7,10 @@ Status: draft. No tool has been built against this format yet.
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`](SPEC.md)) gives
 every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
 knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments of
-a Path are Collections and which are Ids. A Schema can be used to refuse command lines it
-does not describe (Specification, section 5), to document a CLI, and to generate code that
-builds or checks its command lines.
+a Path are Collections and which are Ids. A Schema can be used by a CLI, a CLI gateway
+included, to refuse command lines it does not describe, to document a CLI, and to generate
+code that builds or checks its command lines. A Schema takes no part in finding the Parse
+(Specification, section 3.2).
 
 This document defines three things:
 
@@ -20,8 +21,8 @@ This document defines three things:
 
 It binds no program. A Schema is not bound either: it conforms or it does not, for a given
 state of the documents its references identify (section 5). Who writes a Schema, how a
-program obtains one, and when a program reads or checks one are outside this document. What a
-CLI gateway may do with a Schema is in section 5 of the Specification.
+program obtains one, and when a program reads or checks one are outside this document. Any
+CLI may refuse a command line, so refusing by a Schema needs no rule of its own.
 
 A Schema covers the command line only. It says nothing about standard input. What an Action
 prints and its exit status are left for a later version (urcl-ezr). A Schema does not say
@@ -391,5 +392,5 @@ or configured.
 Whether a Schema conforms depends on its own document and the documents its references
 identify (section 5), and not on the CLI. Nothing in them shows whether the CLI reads a
 command line the way the Schema does. What a Schema says a Segment is holds only
-where the CLI reads that Segment the same way, as section 6.6 of the Specification says of
+where the CLI reads that Segment the same way, as section 6.3 of the Specification says of
 the CLI's other duties.
