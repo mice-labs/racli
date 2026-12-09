@@ -21,8 +21,8 @@ more command lines and reads none differently.
   form that cannot disagree: the Schema-aware flavour is the Schema-free parse plus extra
   refusals.
 - **Flags as `--name value`, two tokens.** The familiar form. Rejected because without a
-  Schema `--json --limit 5` has two readings. Requiring every Flag to take a value would
-  remove the ambiguity at the cost of `--json true`, and a dropped token would still shift
+  Schema `--urgent --limit 5` has two readings. Requiring every Flag to take a value would
+  remove the ambiguity at the cost of `--urgent true`, and a dropped token would still shift
   every pair after it. `--name` or `--name=value` makes each token parse without looking at
   its neighbours.
 - **Collections and Ids alternating, told apart by position.** The Parse would then label
