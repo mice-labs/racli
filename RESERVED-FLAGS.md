@@ -35,8 +35,8 @@ There is one Reserved Flag, `format`. It is given with a value.
 
 ### 3.1 What `format` means
 
-`format` chooses the format of what the CLI writes to standard output. It changes the
-representation only, never what the command line reads or changes.
+`format` chooses the format of what the CLI writes to standard output. It never changes
+what the command line reads or changes; how far it may change the output is set out below.
 
 These values are reserved:
 
@@ -60,7 +60,9 @@ Where a CLI offers `format`, it SHOULD keep to what `format` is for (urcl-ezr):
   the output holds.
 - A CLI SHOULD write the same data whichever Format is given: the same fields and the same
   values under `--format=yaml`, `--format=json` and a Format of the CLI's own, as far as
-  that Format can hold them.
+  that Format can hold them. Between `yaml` and `json` this already holds, since `yaml`
+  carries the same value that `json` would (above); the SHOULD adds the Formats of the
+  CLI's own.
 - A CLI that wants to offer output with different fields SHOULD offer another Flag for
   that, not a value of `format`.
 
@@ -77,15 +79,14 @@ The Path is judged before `format` (Specification, section 4): where the Path na
 Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal.
 
 URCL does not define or constrain standard output where `format` is refused, such as
-`--format=xml` on an Action that does not offer `xml`, so that a CLI can tell the Caller how
-to recover (urcl-ezr). A CLI MAY write there, for example what went wrong and what to do
-next, and need not.
+`--format=xml` on an Action that does not offer `xml`. A CLI MAY write there, for example
+what went wrong and what to do next, and need not, so a Caller cannot rely on parsing it as
+the Format it asked for.
 
 ### 3.3 Standard output
 
 Where `format` is given and not refused, the CLI MUST write standard output in that format.
-Where `format` is refused (section 3.2), what standard output holds is in no form URCL
-defines, so a Caller cannot parse it as the Format it asked for.
+Where `format` is refused, section 3.2 says what standard output may hold.
 
 - For `json` and `yaml`, standard output MUST be either empty or exactly one document in
   that format, whatever the exit status. On exit status 0, that document is the result of
@@ -104,5 +105,6 @@ Without `format`, standard output SHOULD be text meant for a person to read. URC
 form for it.
 
 A command line that does not conform has no Parse, so no `format` can be found in it. Where a
-CLI refuses such a command line, what standard output holds is in no form URCL defines. One
-it accepts under section 4, item 5 of the Specification is outside this document.
+CLI refuses such a command line, standard output is as section 3.2 gives it for a refused
+`format`. One it accepts under section 4, item 5 of the Specification is outside this
+document.

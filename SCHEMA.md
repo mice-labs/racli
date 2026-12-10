@@ -150,16 +150,17 @@ The field names of `output` are the Formats the Action offers, and an Action nod
 cannot be marked required (urcl-ezr). This holds for `format` only, not for Reserved Flags in
 general.
 
-`statuses` and `shapes` need not list the same statuses. The Shapes an Action gives for its
-Formats, for every Format and not only `json` and `yaml`, are expected to describe the same
-data, since a CLI SHOULD write the same fields and values whichever Format is given
-([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1); a Shape under `json` and one under
-`yaml` are expected to give the same reference (urcl-ezr). No conformance rule checks that
-they agree, since whether two JSON Schemas agree cannot be checked in general. Nothing ties a
-Shape to the `retry-after` field of RESERVED-FLAGS.md, section 3.3. There is no catch-all
-key for the statuses not listed, such as OpenAPI's `default`. A Schema says nothing about
-standard output without `format` or about a stream of values, and has nothing for a Format
-of the CLI's own, such as `csv`, beyond what any format entry has.
+`statuses` and `shapes` need not list the same statuses. The Shapes an Action gives are
+expected to describe the same data for every Format, as far as that Format can hold it, since
+a CLI SHOULD write the same fields and values whichever Format is given
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1); for a Format of the CLI's own, that
+data is read through what the CLI says its Shape means (section 3.8). A Shape under `json`
+and one under `yaml` are expected to give the same reference (urcl-ezr). No conformance rule
+checks that they agree, since whether two JSON Schemas agree cannot be checked in general.
+Nothing ties a Shape to the `retry-after` field of RESERVED-FLAGS.md, section 3.3. There is
+no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
+nothing about standard output without `format` or about a stream of values, and has nothing
+for a Format of the CLI's own, such as `csv`, beyond what any format entry has.
 
 ### 3.5 A Flag node
 

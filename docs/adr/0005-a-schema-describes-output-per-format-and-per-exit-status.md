@@ -20,9 +20,11 @@ root.
 `format` chooses only how output is serialised, not what it holds: where a CLI offers
 `format`, it SHOULD write the same fields and values whichever Format is given, as far as
 that Format can hold them, and a CLI that wants output with a different set of fields SHOULD
-offer another Flag for it, not a value of `format` (`RESERVED-FLAGS.md`, section 3.1). So the
-Shapes an Action gives for its Formats are expected to describe the same data, for every
-Format and not only `json` and `yaml`, though no conformance rule checks it (urcl-ezr).
+offer another Flag for it, not a value of `format` (`RESERVED-FLAGS.md`, section 3.1). A
+Caller picks a Format for the parser it has, not for the data it wants, so the data should
+not depend on that choice; a different set of fields is a different request, which another
+Flag states. So the Shapes an Action gives are expected to describe the same data for every
+Format, though no conformance rule checks it (urcl-ezr).
 
 A Shape is JSON Schema whole because Callers, code generators and models already read it;
 MCP's `outputSchema` is one. Its `$ref` is JSON Schema's own, starting from the document
@@ -56,13 +58,16 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   lists its errors apart, and puts the format in a protocol trait on the service. Rejected:
   a URCL Action can offer several Formats whose output differs in form, and a Caller
   chooses the Format per command line. The cost of Shapes per Format is that `yaml` carries
-  the same value as `json`, and every Format of an Action is expected to carry the same
-  data, so the entries say the same thing once per Format. No conformance rule checks that
-  they agree, because whether two Shapes are equivalent cannot be checked in general, and
+  the same value as `json`, and by the SHOULD above every Format of an Action carries the
+  same data, so the entries say the same thing once per Format. No conformance rule checks
+  that they agree, because whether two Shapes are equivalent cannot be checked in general, and
   neither HTTP nor OpenAPI gives such a guarantee.
 - **The Format nested inside the status, as OpenAPI does.** Rejected for the reason above.
   The cost of two maps is that a status is spoken of in two places, `statuses` and
   `shapes`, with nothing tying them.
+- **A value of `format` that selects fields, such as `--format=summary`.** Rejected: the
+  Format a Caller can parse would then decide which data it gets, and the Shapes of two
+  Formats of one Action would describe different data. Another Flag selects the fields.
 - **A map of statuses at the root.** Rejected: what a status means depends on the Action.
 - **Shape nodes of URCL's own, built on the types of `SCHEMA.md`, section 3.6; a named
   subset of JSON Schema; Smithy's shape language.** Rejected for JSON Schema whole, which
@@ -88,3 +93,10 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - Streams of values (urcl-dxf), Formats such as `csv` and `tsv` (urcl-7pr), the Format in
   force without `format` (urcl-fgr), and decoupling the Schema format from the Specification
   (urcl-ad1) are left for later.
+
+## Amendments
+
+- 2026-12-10: the decision first said nothing tied the Shapes of two Formats. A CLI that
+  offers `format` now SHOULD write the same data whichever Format is given, and SHOULD offer
+  another Flag, not a value of `format`, for a different set of fields, so the Shapes of an
+  Action's Formats are expected to describe the same data (urcl-ezr).
