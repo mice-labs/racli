@@ -278,9 +278,9 @@ itself is refused, no Shape applies.
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
 carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
-the number it stands for, not as its spelling. Empty standard output under `toon` is no
-document, not the empty object, so it does not match a Shape; where the empty object is the
-result, a CLI cannot write it under `toon` (RESERVED-FLAGS.md, section 3.3).
+the number it stands for, not as its spelling. What empty standard output means under
+`toon`, and why a CLI cannot write the empty object there, are given in
+[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3.
 
 For a Format of the CLI's own, such as `csv`, a Shape means what the CLI says it means; this
 document defines no reading of such a Format as a value.

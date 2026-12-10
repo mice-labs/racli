@@ -100,8 +100,10 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   offers `format` now SHOULD write the same data whichever Format is given, and SHOULD offer
   another Flag, not a value of `format`, for a different set of fields, so the Shapes of an
   Action's Formats are expected to describe the same data (urcl-ezr).
-- 2026-12-10: `toon` became a reserved value of `format` (ADR 0004). A Shape under `toon` is
-  matched against the value the TOON document carries, as one under `yaml` is, and the
-  Shapes under `json`, `yaml` and `toon` are expected to give the same reference. A Shape
-  forbids empty standard output under `toon` as under any Format, so where the empty object
-  is the result, which TOON writes as an empty document, a CLI cannot meet it (urcl-ezr).
+- 2026-12-10: `toon` became a reserved value of `format`
+  ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). A Shape
+  under `toon` is matched against the value the TOON document carries, as one under `yaml`
+  is, and the Shapes under `json`, `yaml` and `toon` are expected to give the same reference.
+  A Shape forbids empty standard output under `toon` as under any Format, so where the empty
+  object is the result, which TOON writes as an empty document, a CLI cannot satisfy the
+  Shape (urcl-ezr).

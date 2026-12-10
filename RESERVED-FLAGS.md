@@ -27,8 +27,7 @@ Flag selects the format (section 3.1), that `format` is refused with exit status
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
-(urcl-ypp). No version of the Specification has been released yet, so until one is, the list
-changes only as this draft does.
+(urcl-ypp).
 
 ## 3. The Reserved Flags
 
@@ -49,10 +48,10 @@ These values are reserved:
   specification defines it (https://github.com/toon-format/spec, `SPEC.md`, a Working Draft
   dated 2026-10-08), encoded in UTF-8. TOON encodes the JSON data model, and the document
   carries the same value that `json` would. A TOON encoder normalises how a number is
-  written, so `1.0` appears as `1` and `-0` as `0`: the value is the same, not its spelling. A
-  later version of TOON comes in only with a later version of the Specification, as a later
-  YAML does for `yaml`. `toon` is reserved as a compact format for a Caller that is a
-  language model and pays per token (urcl-ezr).
+  written, so `1.0` appears as `1` and `-0` as `0`: the value is the same, not its spelling.
+  The TOON version is part of the reserved value, so a later version of TOON comes in only
+  with a later version of the Specification (section 2). `toon` is reserved as a compact
+  Format for a Caller that is a language model and pays per token (urcl-ezr).
 
 A CLI MAY offer values of its own, with no prefix and no registry. For such a value, the CLI
 says what the format is.
@@ -100,16 +99,15 @@ Where `format` is refused, section 3.2 says what standard output may hold.
 - For `json`, `yaml` and `toon`, standard output MUST be either empty or exactly one
   document in that format, whatever the exit status. On exit status 0, that document is the
   result of the command line. Empty standard output means the CLI wrote no document, never
-  the empty object, under `toon` as under `json` and `yaml`, although TOON itself decodes an
-  empty document to the empty object.
+  the empty object, under `toon` as under `json` and `yaml`.
 - For a value of the CLI's own, the CLI says what standard output holds.
 
-So a CLI cannot write the empty object as the whole document under `toon`. TOON version 4.4
-encodes an empty object at the root as an empty document, with no lines (its section 8), and
-gives an encoder no other way to write it: an encoder writes no blank line, comment line or
-trailing newline (its sections 5.1 and 12). An Action whose result may be the empty object
-therefore cannot give that result under `toon`, and a Caller that reads empty standard output
-under `toon` reads no document. This is a stated limit of `toon`; URCL gives the empty object
+TOON itself decodes an empty document to the empty object, so under `toon` this rule leaves a
+CLI no way to write the empty object as the whole document. TOON version 4.4 encodes an empty
+object at the root as an empty document, with no lines (its section 8), and gives an encoder
+no other way to write it: an encoder writes no blank line, comment line or trailing newline
+(its sections 5.1 and 12). An Action whose result may be the empty object therefore cannot
+give that result under `toon`. This is a stated limit of `toon`; URCL gives the empty object
 no TOON spelling of its own (urcl-ezr).
 
 On exit status 6, where a CLI writes standard output in a format that can hold named fields
