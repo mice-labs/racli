@@ -83,14 +83,3 @@ form for it.
 A command line that does not conform has no Parse, so no `format` can be found in it. A CLI
 that refuses such a command line MUST write nothing to standard output. One it accepts under
 section 4, item 5 of the Specification is outside this document.
-
-### 3.4 `format` in a Schema
-
-In a Schema ([`SCHEMA.md`](SCHEMA.md)), `format` is an ordinary Flag of type `enum`, whose
-`values` are those the Action offers, and has no exemption from the rules of the Schema
-format. A CLI that refuses by a Schema which lists no Flag `format` on an Action refuses
-`format` there, with exit status 2.
-
-A Schema may mark `format` as `repeatable`, as it may any Flag. A CLI MUST still refuse
-`format` given more than once (section 3.2), as any CLI may refuse a command line its Schema
-describes.

@@ -26,10 +26,9 @@ CLI may refuse a command line, so refusing by a Schema needs no rule of its own;
 status a CLI refuses with is set by the Specification (section 4).
 
 A Schema covers the command line only. It says nothing about standard input. How a Schema
-describes what an Action prints is left for a later version (urcl-ezr); the Reserved Flag
-`format` is an ordinary Flag in a Schema ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md)). A
-Schema does not say what an Action does: no Action is marked as leaving Resources unchanged,
-and none is built in, `help` and `version` included.
+describes what an Action prints is left for a later version (urcl-ezr). A Schema does not
+say what an Action does: no Action is marked as leaving Resources unchanged, and none is
+built in, `help` and `version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -336,8 +335,7 @@ the same command lines.
         "list": {
           "flags": {
             "state": { "type": "enum", "values": ["unread", "read"] },
-            "limit": { "type": "int32" },
-            "format": { "type": "enum", "values": ["json", "yaml"] }
+            "limit": { "type": "int32" }
           }
         }
       },
@@ -356,7 +354,7 @@ Described:
 |---|---|
 | `help` | (empty Path) |
 | `inbox help` | Collection |
-| `inbox bob message list --state=unread --format=json` | Collection, Id `owner`, Collection |
+| `inbox bob message list --state=unread --limit=5` | Collection, Id `owner`, Collection |
 | `inbox bob message 3f2a show` | Collection, Id `owner`, Collection, Id `message-id` |
 | `outbox alice message create --to=bob --to=carol --subject=hi --urgent` | Collection, Id `sender`, Collection |
 
@@ -367,8 +365,6 @@ Not described:
 | `inbox bob help` | the Member node of `inbox` lists no Action `help` |
 | `inbox bob message list --state=archived` | `archived` is not one of the `values` of `state` |
 | `outbox alice message create --to=bob --urgent=yes` | `urgent` has no `type`, so it takes no value |
-| `inbox bob message list --format=xml` | `xml` is not one of the `values` of `format` |
-| `inbox bob message 3f2a show --format=json` | `show` lists no Flag `format` |
 | `inbox bob message list --limit` | `limit` has a `type`, so it takes a value |
 | `inbox bob message list --limit=007` | `007` is not the spelling of an integer |
 | `inbox bob message list --verbose` | `list` lists no Flag `verbose` |
