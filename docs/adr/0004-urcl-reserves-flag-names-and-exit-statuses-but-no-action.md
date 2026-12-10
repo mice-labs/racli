@@ -95,3 +95,11 @@ itself or exits with 1.
   tell the Caller what went wrong and the next step, and the Specification does not
   constrain standard output on exit status 2. The refusal with exit status 2 stays
   (urcl-ezr).
+- 2026-12-10: `toon` is reserved beside `json` and `yaml`, as a TOON document of version 4.4
+  of the TOON specification carrying the same value `json` would. It is a compact format for
+  a Caller that is a language model, which pays per token. The Specification has no released
+  version, so the reservation comes as a change to its draft. One rule still covers the three
+  reserved values: standard output is empty or exactly one document, and empty standard
+  output is no document. Since TOON writes the empty object at the root as an empty
+  document, a CLI cannot write that result under `toon`; this is left as a stated limit
+  (urcl-ezr).

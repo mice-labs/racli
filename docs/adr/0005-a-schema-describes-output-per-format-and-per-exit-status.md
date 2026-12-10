@@ -57,11 +57,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
   lists its errors apart, and puts the format in a protocol trait on the service. Rejected:
   a URCL Action can offer several Formats whose output differs in form, and a Caller
-  chooses the Format per command line. The cost of Shapes per Format is that `yaml` carries
-  the same value as `json`, and by the SHOULD above every Format of an Action carries the
-  same data, so the entries say the same thing once per Format. No conformance rule checks
-  that they agree, because whether two Shapes are equivalent cannot be checked in general, and
-  neither HTTP nor OpenAPI gives such a guarantee.
+  chooses the Format per command line. The cost of Shapes per Format is that `yaml` and
+  `toon` carry the same value as `json`, and by the SHOULD above every Format of an Action
+  carries the same data, so the entries say the same thing once per Format. No conformance
+  rule checks that they agree, because whether two Shapes are equivalent cannot be checked in
+  general, and neither HTTP nor OpenAPI gives such a guarantee.
 - **The Format nested inside the status, as OpenAPI does.** Rejected for the reason above.
   The cost of two maps is that a status is spoken of in two places, `statuses` and
   `shapes`, with nothing tying them.
@@ -100,3 +100,8 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   offers `format` now SHOULD write the same data whichever Format is given, and SHOULD offer
   another Flag, not a value of `format`, for a different set of fields, so the Shapes of an
   Action's Formats are expected to describe the same data (urcl-ezr).
+- 2026-12-10: `toon` became a reserved value of `format` (ADR 0004). A Shape under `toon` is
+  matched against the value the TOON document carries, as one under `yaml` is, and the
+  Shapes under `json`, `yaml` and `toon` are expected to give the same reference. A Shape
+  forbids empty standard output under `toon` as under any Format, so where the empty object
+  is the result, which TOON writes as an empty document, a CLI cannot meet it (urcl-ezr).

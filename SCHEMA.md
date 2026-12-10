@@ -154,9 +154,10 @@ general.
 expected to describe the same data for every Format, as far as that Format can hold it, since
 a CLI SHOULD write the same fields and values whichever Format is given
 ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1); for a Format of the CLI's own, that
-data is read through what the CLI says its Shape means (section 3.8). A Shape under `json`
-and one under `yaml` are expected to give the same reference (urcl-ezr). No conformance rule
-checks that they agree, since whether two JSON Schemas agree cannot be checked in general.
+data is read through what the CLI says its Shape means (section 3.8). The Shapes under
+`json`, `yaml` and `toon` are expected to give the same reference (urcl-ezr). No conformance
+rule checks that they agree, since whether two JSON Schemas agree cannot be checked in
+general.
 Nothing ties a Shape to the `retry-after` field of RESERVED-FLAGS.md, section 3.3. There is
 no catch-all key for the statuses not listed, such as OpenAPI's `default`. A Schema says
 nothing about standard output without `format` or about a stream of values, and has nothing
@@ -273,6 +274,13 @@ A Shape under 2 or 3 covers only the refusals that reach the Action with a Forma
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
 Resource by the Schema, where the Action is not one the Schema lists, or where `format`
 itself is refused, no Shape applies.
+
+Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
+`toon` it is the value the YAML or TOON document carries, which is the value `json` would
+carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
+the number it stands for, not as its spelling. Empty standard output under `toon` is no
+document, not the empty object, so it does not match a Shape; where the empty object is the
+result, a CLI cannot write it under `toon` (RESERVED-FLAGS.md, section 3.3).
 
 For a Format of the CLI's own, such as `csv`, a Shape means what the CLI says it means; this
 document defines no reading of such a Format as a value.
