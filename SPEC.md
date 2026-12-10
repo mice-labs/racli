@@ -190,7 +190,8 @@ The exit statuses:
 The rules:
 
 - A CLI MUST NOT exit with 2 to 6 unless it is sure that no Resource was changed. 1 and 64
-  to 125 promise nothing about whether a Resource was changed.
+  to 125 promise nothing about whether a Resource was changed. An Action carried out only in
+  part has no exit status of its own: it exits with 1 or with one of 64 to 125 (urcl-ezr).
 - The Path is judged first: where it names no Resource, the exit status is 3 whatever the
   Action and Flags are. So 2 on a conforming command line means that the Path names a
   Resource.

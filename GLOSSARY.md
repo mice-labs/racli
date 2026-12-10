@@ -81,6 +81,11 @@ A Flag whose name URCL gives one meaning for every CLI, such as `format`. A CLI 
 offer it.
 _Avoid_: standard flag, standardized flag, common flag, global flag, header
 
+**Format**:
+A value of the `format` Flag, naming the representation of what a CLI writes to standard
+output, such as `json`.
+_Avoid_: media type, content type, encoding
+
 ### Deciding who may run one
 
 **Caller**:
@@ -111,10 +116,16 @@ The rules a Decision is made by. URCL defines no form for one.
 _Avoid_: ACL, permissions, ruleset
 
 **Schema**:
-A description of command lines for one CLI, in the format `SCHEMA.md` defines.
+A description of command lines for one CLI and of what their Actions print, in the format
+`SCHEMA.md` defines.
 _Avoid_: manifest, grammar, API, interface
 
 **Label**:
 The word a Schema gives to the Ids at one position in a Path, such as `owner` for `bob` in
 `inbox bob`.
 _Avoid_: name, parameter, variable
+
+**Shape**:
+A description of the document standard output holds for one exit status and one Format,
+written as a JSON Schema.
+_Avoid_: schema (alone), type, model

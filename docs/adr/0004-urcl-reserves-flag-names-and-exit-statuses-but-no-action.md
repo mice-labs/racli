@@ -57,7 +57,7 @@ itself or exits with 1.
   preference order, which a command line does not need, and `format` reads plainly.
 - **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
   has no single JSON document to give. Whether offering `format` becomes a MUST is left for
-  later (urcl-ezr).
+  later, with streams of values (urcl-dxf).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
   the ones such CLIs already use. 64 to 125 stay with the CLI, so a CLI that uses
@@ -80,5 +80,7 @@ itself or exits with 1.
   version bump is where that is handled.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
-- How a Schema describes output, streams of values, what standard output holds on a non-zero
-  status, and a status for a partly completed Action are left for later (urcl-ezr).
+- How a Schema describes output and what standard output holds on a non-zero status are
+  settled by [ADR 0005](0005-a-schema-describes-output-per-format-and-per-exit-status.md),
+  which also gives a partly completed Action no status of its own. Streams of values are
+  left for later (urcl-dxf).

@@ -21,8 +21,9 @@ permit a command line that would be refused without it, so URCL reserves no Flag
 
 A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
 here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
-Flag selects the format (section 3.1) and that `format` is refused with exit status 2 and
-nothing on standard output (section 3.2).
+Flag selects the format (section 3.1), that `format` is refused with exit status 2 and
+nothing on standard output (section 3.2), and that output on exit status 6 in a format with
+named fields should hold `retry-after` where the CLI knows how long to wait (section 3.3).
 
 A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
 Specification, and no part of the Flag names or values is set aside for later reservations
@@ -76,6 +77,15 @@ Where `format` is given and not refused, the CLI MUST write standard output in t
   that format, whatever the exit status. On exit status 0, that document is the result of
   the command line.
 - For a value of the CLI's own, the CLI says what standard output holds.
+
+On exit status 6, where a CLI writes standard output in a format that can hold named fields
+and knows how long the Caller has to wait, the output SHOULD have a top-level field
+`retry-after`: a duration in the ISO 8601 form, as the duration rule of RFC 3339, Appendix A
+gives it, such as `PT30S`, counted from when the CLI exits. Under `json` and `yaml` that field
+is a member of an object, and its value is a string. For a format of the CLI's own, the CLI
+says how the field appears. URCL defines no other document for a non-zero status (urcl-ezr).
+A Schema can describe what standard output holds for each format and exit status
+([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
 form for it.
