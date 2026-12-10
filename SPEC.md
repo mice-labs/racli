@@ -13,14 +13,18 @@ URCL is a convention that gives a command line one shape: a Path that names a Re
 Action taken on it, and Flags. A program that knows only this Specification can then say
 which Resource a command line names and which Action it takes, whatever the CLI: it finds
 the Path, Action and Flags of a conforming command line, and for a conforming CLI
-(section 4) the Path names a Resource the command line acts on.
+(section 4) the Path names a Resource the command line acts on. URCL also gives a CLI one
+way of answering, so that such a program can say from the exit status of a conforming CLI
+whether a command line was carried out, and, where the Action offers a format it can parse,
+can ask for output in that format.
 
 Deciding who may run a command line is one thing this makes possible. It is for a layer
 built on URCL to define, as OAuth is built on HTTP, and not for this Specification.
 
-This Specification defines the format of a command line and what a CLI must do for that
-format to be relied on; a CLI gateway is a CLI (section 5). The format of a Schema is
-defined separately, in [`SCHEMA.md`](SCHEMA.md).
+This Specification defines the format of a command line, what a CLI must do for that format
+to be relied on, and the exit statuses a CLI answers with; a CLI gateway is a CLI
+(section 5). The Reserved Flags are defined in [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), and
+the format of a Schema separately, in [`SCHEMA.md`](SCHEMA.md).
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -106,9 +110,9 @@ Conforming:
 | `help` | (empty) | `help` | |
 | `version` | (empty) | `version` | |
 | `inbox help` | `inbox` | `help` | |
-| `inbox bob message list --state=unread --json` | `inbox bob message` | `list` | `state`: [`unread`], `json`: [no value] |
+| `inbox bob message list --state=unread --format=json` | `inbox bob message` | `list` | `state`: [`unread`], `format`: [`json`] |
 | `inbox bob message 3f2a show` | `inbox bob message 3f2a` | `show` | |
-| `outbox alice message create --to=bob --to=carol --subject=hi` | `outbox alice message` | `create` | `to`: [`bob`, `carol`], `subject`: [`hi`] |
+| `outbox alice message create --to=bob --to=carol --subject=hi --urgent` | `outbox alice message` | `create` | `to`: [`bob`, `carol`], `subject`: [`hi`], `urgent`: [no value] |
 | `cloud aws sqs MyQueue describe` | `cloud aws sqs MyQueue` | `describe` | |
 | `inbox list message show` | `inbox list message` | `show` | |
 
@@ -123,7 +127,7 @@ Not conforming:
 | `inbox bob message List` | `List` does not match `name` |
 | `inbox bob message list --state unread` | `unread` does not match `flag` |
 | `inbox list -v` | `-v` does not match `flag` |
-| `inbox --json list` | `list` comes after a Flag and does not match `flag` |
+| `inbox --format=json list` | `list` comes after a Flag and does not match `flag` |
 | `inbox bob message show -- 3f2a` | neither `--` nor `3f2a` matches `flag` |
 
 ## 4. The CLI
@@ -135,10 +139,10 @@ A CLI conforms when it meets every MUST in this section.
    the Flags are as parsed. Which Segments are Collections and which are Ids, and which
    Member of a Collection an Id picks out, is for the CLI to say.
 2. **Containment.** A CLI MUST treat each Resource a Path passes through as bounding the
-   next: `inbox bob message 3f2a show` fails when bob's `inbox` has no Member with the Id
-   `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names unless a
-   Flag value gives that Resource's Id, as `--to=bob` gives the Id of the `inbox` that
-   `outbox alice message create --to=bob` adds to.
+   next: `inbox bob message 3f2a show` is refused when bob's `inbox` has no Member with the
+   Id `3f2a`. A CLI MUST NOT read or change a Resource outside the one the Path names
+   unless a Flag value gives that Resource's Id, as `--to=bob` gives the Id of the `inbox`
+   that `outbox alice message create --to=bob` adds to.
 3. **Literal values.** A CLI MUST NOT treat a Flag value as the location of something
    outside its own Resources that it then reads, such as a file path or a URL. A value MAY
    be the Id of one of the CLI's Resources, as in `--to=bob`. A CLI that takes input too
@@ -153,6 +157,50 @@ A CLI conforms when it meets every MUST in this section.
    (`snailbox help`, `snailbox inbox help`, `snailbox version`).
 7. **More than one Id for a Member.** A CLI MAY accept more than one Id for the same Member
    of a Collection, such as a unique prefix of its full Id, in a Path or in a Flag value.
+8. **Reserved Flags.** A CLI MUST NOT give a Reserved Flag any meaning other than the one
+   [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md) gives it.
+9. **Keeping to the Reserved Flags.** A CLI MUST keep to every requirement of
+   [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md).
+10. **Exit status.** A CLI MUST end a command line with an exit status that has the meaning
+    the list below gives it, and MUST keep to the rules that follow the list.
+
+The exit statuses:
+
+- **0**: succeeded.
+- **1**: failed, with nothing more said.
+- **2**: refused: the command line does not conform, or its Action or Flags are not ones the
+  Resource its Path names takes, such as an unknown Action, an unknown Flag, or a Flag value
+  that is of the wrong form or missing, and every refusal of `format`
+  ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.2). This holds whether or not the CLI
+  refuses by a Schema.
+- **3**: refused: the Path names no Resource, as with an unknown Collection, an Id of the
+  wrong form, or an Id that picks out no Member. A CLI MAY exit with 3 where it would exit
+  with 4 or 5, to hide that a Resource exists from a Caller that may not know of it, as HTTP
+  allows 404 in place of 403. 3 then means the Path names no Resource that this Caller may
+  know about. A CLI that hides a Resource this way MUST exit with 3 for it whatever the
+  Action and Flags are, and MUST NOT give the Resource away on standard error.
+- **4**: refused: the Caller is not identified.
+- **5**: refused: the Caller is not permitted.
+- **6**: refused: the Caller is rate limited.
+- **7 to 63**: kept for URCL. A CLI MUST NOT exit with any of them.
+- **64 to 125**: failed, with the meaning the CLI gives each.
+- **126 to 255**: a CLI MUST NOT choose any of them. A Caller treats them as 1, and a
+  Caller that gets no exit status at all is in the same position as after 1.
+
+The rules:
+
+- A CLI MUST NOT exit with 2 to 6 unless it is sure that no Resource was changed. 1 and 64
+  to 125 promise nothing about whether a Resource was changed.
+- The Path is judged first: where it names no Resource, the exit status is 3 whatever the
+  Action and Flags are. So 2 on a conforming command line means that the Path names a
+  Resource.
+- A CLI that refuses by a Schema follows the same split. Where the procedure of
+  [`SCHEMA.md`](SCHEMA.md), section 6 fails at step 2, the exit status is 3; where it fails
+  at step 3, 4 or 5, it is 2. A 3 then means that the Path names no Resource through this
+  CLI.
+- No exit status stands for a refusal other than those of 2 to 6.
+- For every exit status other than 0, a CLI SHOULD give the reason in words on standard
+  error, in a form this Specification does not define.
 
 This Specification places no requirement on how a CLI uses its environment, working
 directory or configuration.

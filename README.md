@@ -17,9 +17,11 @@ is for a layer built on URCL to define, not the Specification. This repo holds o
 convention, not any program that uses it.
 
 - [`SPEC.md`](SPEC.md): the Specification.
+- [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md): the Reserved Flags, which mean the same for
+  every CLI.
 - [`SCHEMA.md`](SCHEMA.md): the format of a Schema, a description of command lines for one
   CLI.
-- [`GLOSSARY.md`](GLOSSARY.md): the terms both use.
+- [`GLOSSARY.md`](GLOSSARY.md): the terms these documents use.
 - [`docs/adr/`](docs/adr/): why it is the way it is.
 
 Anyone may implement the convention. This repo is licensed under

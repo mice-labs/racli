@@ -22,12 +22,13 @@ This document defines three things:
 It binds no program. A Schema is not bound either: it conforms or it does not, for a given
 state of the documents its references identify (section 5). Who writes a Schema, how a
 program obtains one, and when a program reads or checks one are outside this document. Any
-CLI may refuse a command line, so refusing by a Schema needs no rule of its own.
+CLI may refuse a command line, so refusing by a Schema needs no rule of its own; the exit
+status a CLI refuses with is set by the Specification (section 4).
 
-A Schema covers the command line only. It says nothing about standard input. What an Action
-prints and its exit status are left for a later version (urcl-ezr). A Schema does not say
-what an Action does: no Action is marked as leaving Resources unchanged, and none is built
-in, `help` and `version` included.
+A Schema covers the command line only. It says nothing about standard input. How a Schema
+describes what an Action prints is left for a later version (urcl-ezr). A Schema does not
+say what an Action does: no Action is marked as leaving Resources unchanged, and none is
+built in, `help` and `version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md). In this document a field is one
 name and value pair of a JSON object.
@@ -124,8 +125,9 @@ appear on different branches of the tree.
 | `repeatable` | `true` or `false`; `false` when left out |
 | `description` | a string |
 
-A Flag whose node has no `type` is given without a value, as `--json`. A Flag whose node has
-a `type` is given with a value, as `--state=unread`. No Flag node gives a Flag both forms.
+A Flag whose node has no `type` is given without a value, as `--urgent`. A Flag whose node
+has a `type` is given with a value, as `--state=unread`. No Flag node gives a Flag both
+forms.
 
 A Schema states no default for a Flag and no rule that involves two Flags, such as "exactly
 one of these".
@@ -317,7 +319,8 @@ the same command lines.
                     "repeatable": true,
                     "description": "The Id of a recipient's inbox."
                   },
-                  "subject": { "type": "string" }
+                  "subject": { "type": "string" },
+                  "urgent": {}
                 }
               }
             }
@@ -332,8 +335,7 @@ the same command lines.
         "list": {
           "flags": {
             "state": { "type": "enum", "values": ["unread", "read"] },
-            "limit": { "type": "int32" },
-            "json": {}
+            "limit": { "type": "int32" }
           }
         }
       },
@@ -352,9 +354,9 @@ Described:
 |---|---|
 | `help` | (empty Path) |
 | `inbox help` | Collection |
-| `inbox bob message list --state=unread --json` | Collection, Id `owner`, Collection |
+| `inbox bob message list --state=unread --limit=5` | Collection, Id `owner`, Collection |
 | `inbox bob message 3f2a show` | Collection, Id `owner`, Collection, Id `message-id` |
-| `outbox alice message create --to=bob --to=carol --subject=hi` | Collection, Id `sender`, Collection |
+| `outbox alice message create --to=bob --to=carol --subject=hi --urgent` | Collection, Id `sender`, Collection |
 
 Not described:
 
@@ -362,7 +364,7 @@ Not described:
 |---|---|
 | `inbox bob help` | the Member node of `inbox` lists no Action `help` |
 | `inbox bob message list --state=archived` | `archived` is not one of the `values` of `state` |
-| `inbox bob message list --json=true` | `json` has no `type`, so it takes no value |
+| `outbox alice message create --to=bob --urgent=yes` | `urgent` has no `type`, so it takes no value |
 | `inbox bob message list --limit` | `limit` has a `type`, so it takes a value |
 | `inbox bob message list --limit=007` | `007` is not the spelling of an integer |
 | `inbox bob message list --verbose` | `list` lists no Flag `verbose` |

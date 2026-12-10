@@ -1,0 +1,85 @@
+# URCL Reserved Flags
+
+Status: draft. No CLI has been built against this list yet.
+
+## 1. Introduction
+
+A Reserved Flag is a Flag whose name URCL gives one meaning for every CLI, so that a Caller
+that knows URCL but not the CLI can use it. This document lists the Reserved Flags and the
+rules for each. The Specification ([`SPEC.md`](SPEC.md), section 4) makes every requirement
+here binding on a conforming CLI, and forbids a CLI to give a Reserved Flag any other
+meaning.
+
+The requirement words are those of the Specification, section 2, and as there, each
+requirement binds a CLI. Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md).
+
+## 2. What a Reserved Flag is for
+
+A Reserved Flag serves the Caller, not a Decision. A reserved meaning is never a reason to
+permit a command line that would be refused without it, so URCL reserves no Flag such as
+`--dry-run`, whose meaning would be a reason to permit one.
+
+A CLI need not offer a Reserved Flag. Where it offers one, the Flag has the meaning given
+here. Some rules bind a CLI whether or not it offers the Flag: for `format`, that no other
+Flag selects the format (section 3.1) and that `format` is refused with exit status 2 and
+nothing on standard output (section 3.2).
+
+A new Reserved Flag, or a new reserved value of one, comes only with a new version of the
+Specification, and no part of the Flag names or values is set aside for later reservations
+(urcl-ypp).
+
+## 3. The Reserved Flags
+
+There is one Reserved Flag, `format`. It is given with a value.
+
+### 3.1 What `format` means
+
+`format` chooses the format of what the CLI writes to standard output. It changes the
+representation only, never what the command line reads or changes.
+
+These values are reserved:
+
+- `json`: a JSON text (RFC 8259) encoded in UTF-8.
+- `yaml`: a YAML 1.2 document, read with the YAML 1.2 Core schema and encoded in UTF-8. It
+  holds only values JSON can represent: mappings with string keys, sequences, strings,
+  numbers, `true`, `false` and `null`. It carries the same value that `json` would.
+
+A CLI MAY offer values of its own, with no prefix and no registry. For such a value, the CLI
+says what the format is.
+
+A CLI chooses, for each Action, which values of `format` it offers, possibly none. `json` is
+not required.
+
+`format` is the only way to choose a format. A CLI MUST NOT select the format of standard
+output by any other Flag, such as `--json` or `--output=json`.
+
+### 3.2 When `format` is refused
+
+`format` is never ignored. A CLI MUST refuse each of these with exit status 2 and nothing on
+standard output:
+
+- a value the Action does not offer, which is every value on an Action that offers none;
+- `--format` with no value;
+- `--format=`, with an empty value;
+- `format` given more than once.
+
+The Path is judged before `format` (Specification, section 4): where the Path names no
+Resource, the CLI exits with 3, not 2, whatever `format` is. That is still a refusal. Where
+`format` is one the list above refuses, such as `--format=xml` on an Action that does not
+offer `xml`, the CLI MUST write nothing to standard output; otherwise section 3.3 applies.
+
+### 3.3 Standard output
+
+Where `format` is given and not refused, the CLI MUST write standard output in that format.
+
+- For `json` and `yaml`, standard output MUST be either empty or exactly one document in
+  that format, whatever the exit status. On exit status 0, that document is the result of
+  the command line.
+- For a value of the CLI's own, the CLI says what standard output holds.
+
+Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no
+form for it.
+
+A command line that does not conform has no Parse, so no `format` can be found in it. A CLI
+that refuses such a command line MUST write nothing to standard output. One it accepts under
+section 4, item 5 of the Specification is outside this document.
