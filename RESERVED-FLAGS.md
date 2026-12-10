@@ -84,7 +84,7 @@ and knows how long the Caller has to wait, the output SHOULD have a top-level fi
 gives it, such as `PT30S`, counted from when the CLI exits. Under `json` and `yaml` that field
 is a member of an object, and its value is a string. For a format of the CLI's own, the CLI
 says how the field appears. URCL defines no other document for a non-zero status (urcl-ezr).
-A Schema can describe what standard output holds for each format and exit status
+A Schema can describe what standard output holds for each Format and exit status
 ([`SCHEMA.md`](SCHEMA.md), section 3.8).
 
 Without `format`, standard output SHOULD be text meant for a person to read. URCL defines no

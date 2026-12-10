@@ -10,8 +10,8 @@ knowledge. It says which Collections, Actions and Flags the CLI has, and so whic
 a Path are Collections and which are Ids, and, for each Action, what some of its exit
 statuses mean and what standard output holds in each Format it offers. A Schema can be used
 by a CLI, a CLI gateway included, to refuse command lines it does not describe, to document
-a CLI, and to generate code that builds or checks its command lines. A Schema takes no part in finding the Parse
-(Specification, section 3.2).
+a CLI, and to generate code that builds or checks its command lines. A Schema takes no part
+in finding the Parse (Specification, section 3.2).
 
 This document defines three things:
 
@@ -136,8 +136,8 @@ statuses the Action exits with. A conforming CLI never exits with 7 to 63 (Speci
 section 4), so an entry under one of them describes nothing yet.
 
 `output` lists the Formats the Action offers. Each of its fields is named by a Format, a
-non-empty string compared with a token (section 3.6), as the value of the `format` Flag is.
-Its value is a format entry, a JSON object with these fields:
+non-empty string compared with a token (section 3.6), and section 6 compares the value of the
+`format` Flag with that name. Its value is a format entry, a JSON object with these fields:
 
 | Field | Value |
 |---|---|
@@ -198,8 +198,9 @@ integer = "0" / ( [ "-" ] %x31-39 *DIGIT )
 So `20`, `0` and `-5` match, and `007`, `+5`, `-0`, `1.0`, `2e3` and an empty value do not.
 Each integer has exactly one spelling.
 
-An exit status key is a string that spells an integer from 0 to 125 in this way, such as
-`"0"` or `"6"`; `"06"`, `"-1"` and `"126"` are not exit status keys.
+An exit status key is a string that spells an integer from 0 to 125 (Specification,
+section 4) in this way, such as `"0"` or `"6"`; `"06"`, `"-1"` and `"126"` are not exit
+status keys.
 
 A string compared with a token holds no unpaired surrogate, which a JSON string can hold but
 which has no UTF-8 encoding. A token or a value equals it when its octets equal the UTF-8
@@ -224,9 +225,10 @@ string.
 
 A Shape is a value in the `shapes` of a format entry (section 3.4). It is a JSON Schema,
 draft 2020-12, embedded whole: a JSON object or a boolean. Nothing in sections 3 to 6 looks
-inside a Shape except where this section says so. A Shape is not part of the tree, so rule 6
-of section 5 does not limit it, and a reference (section 4) cannot stand for one; an Action
-node that holds Shapes can still be given by a reference.
+inside a Shape except this section and rule 1 of section 5, which covers every document a
+Shape's `$ref` identifies. A Shape is not part of the tree, so rule 6 of section 5 does not
+limit it, and a reference (section 4) cannot stand for one; an Action node that holds Shapes
+can still be given by a reference.
 
 A Shape is read as JSON Schema 2020-12 whether or not it says so. JSON Schema allows
 `$schema` only in the root of a schema resource, and a Shape with no `$id` is not one, so
@@ -258,11 +260,11 @@ value that is a JSON Schema, and its `$schema`, where it has one, is as stated a
 A Shape says this: for a command line that reaches this Action with this Format, standard
 output on this exit status holds exactly one document, and that document matches the Shape.
 So a Shape forbids empty standard output for its exit status and Format, where
-[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 alone allows it (urcl-ezr). A Shape under
-6 has the CLI print a document on every rate limit, and whether that document must hold
-`retry-after` is for the Shape to say, with `required`. An exit status with no key in
-`shapes`, and a format entry with no `shapes`, say nothing about standard output, which may be
-empty.
+[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 alone allows it; this is intended
+(urcl-ezr). A Shape under 6 has the CLI print a document on every rate limit, and whether
+that document must hold `retry-after` is for the Shape to say, with `required`. An exit
+status with no key in `shapes`, and a format entry with no `shapes`, say nothing about
+standard output, which may be empty.
 
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no
@@ -399,8 +401,8 @@ The procedure walks the resolved tree. Where a step looks in a node's `actions`,
 5. Fail if the Action node's `flags` has a Flag node whose `required` is `true` and whose
    Flag name is not in the Parse.
 
-The Schema describes everything it lists and nothing else: a Collection, an Action or a Flag
-the Schema does not list is not described, whatever the CLI itself accepts.
+The Schema describes everything it lists and nothing else: a Collection, an Action, a Flag or
+a Format the Schema does not list is not described, whatever the CLI itself accepts.
 
 Step 2 is also what the Schema says each Segment of a described command line is: a
 Collection, or an Id with its Label, and never both. A `description`, `statuses` and the
