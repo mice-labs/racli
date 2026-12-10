@@ -23,11 +23,11 @@ offers the Flag it gives it no other meaning. Whether or not it offers `format`,
 selects the format of standard output by no other Flag, so that a Caller never meets a
 second way of choosing it.
 
-A command line that does not conform has no Parse in which to find `format`, so the design
-first said that such a line writes nothing to standard output. That would forbid output for
-the other forms a CLI MAY accept (Specification, section 4, item 5), such as `--help`, which
-are outside the Reserved Flags. So the rule binds refusals only: a CLI that refuses a
-command line that does not conform writes nothing to standard output.
+A refused `format` is never ignored: the CLI exits with 2, a refusal, so no Resource is
+changed. URCL does not define or constrain standard output on that refusal, nor on the
+refusal of a command line that does not conform, which has no Parse in which to find
+`format`. A CLI may write there, such as what went wrong and the next step, and a Caller
+cannot parse it as the Format it asked for (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -84,3 +84,12 @@ itself or exits with 1.
   settled by [ADR 0005](0005-a-schema-describes-output-per-format-and-per-exit-status.md),
   which also gives a partly completed Action no status of its own. Streams of values are
   left for later (urcl-dxf).
+
+## Amendments
+
+- 2026-12-10: the decision first required nothing on standard output where `format` is
+  refused, and where a CLI refuses a command line that does not conform (a rule narrowed to
+  refusals so as not to forbid `--help` and the other forms a CLI MAY accept under the
+  Specification, section 4, item 5). Both requirements are dropped: a CLI should be able to tell the Caller what went
+  wrong and the next step, and the Specification does not constrain standard output on exit
+  status 2. The refusal with exit status 2 stays (urcl-ezr).

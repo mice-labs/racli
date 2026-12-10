@@ -17,6 +17,13 @@ exits with and which Formats it offers, and gives the Formats one list. Meanings
 are stated per Action, as OpenAPI states a description per response, not in one map at the
 root.
 
+`format` chooses only how output is serialised, not what it holds: where a CLI offers
+`format`, it SHOULD write the same fields and values whichever Format is given, as far as
+that Format can hold them, and a CLI that wants output with a different set of fields SHOULD
+offer another Flag for it, not a value of `format` (`RESERVED-FLAGS.md`, section 3.1). So the
+Shapes an Action gives for its Formats are expected to describe the same data, for every
+Format and not only `json` and `yaml`, though no conformance rule checks it (urcl-ezr).
+
 A Shape is JSON Schema whole because Callers, code generators and models already read it;
 MCP's `outputSchema` is one. Its `$ref` is JSON Schema's own, starting from the document
 that holds the Shape, so `#/definitions/...` reaches Shapes shared between Actions and
@@ -47,10 +54,11 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
 
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
   lists its errors apart, and puts the format in a protocol trait on the service. Rejected:
-  a URCL Action can offer several Formats whose output differs, and a Caller chooses the
-  Format per command line. The cost of Shapes per Format is that `yaml` carries the same
-  value as `json`, so the two entries say the same thing twice. No rule checks that they
-  agree, because whether two Shapes are equivalent cannot be checked in general, and
+  a URCL Action can offer several Formats whose output differs in form, and a Caller
+  chooses the Format per command line. The cost of Shapes per Format is that `yaml` carries
+  the same value as `json`, and every Format of an Action is expected to carry the same
+  data, so the entries say the same thing once per Format. No conformance rule checks that
+  they agree, because whether two Shapes are equivalent cannot be checked in general, and
   neither HTTP nor OpenAPI gives such a guarantee.
 - **The Format nested inside the status, as OpenAPI does.** Rejected for the reason above.
   The cost of two maps is that a status is spoken of in two places, `statuses` and

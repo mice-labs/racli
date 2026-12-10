@@ -150,11 +150,13 @@ The field names of `output` are the Formats the Action offers, and an Action nod
 cannot be marked required (urcl-ezr). This holds for `format` only, not for Reserved Flags in
 general.
 
-No rule ties these fields to each other. `statuses` and `shapes` need not list the same
-statuses. The Shapes under `json` and `yaml` describe one value, since `yaml` carries the
-same value that `json` would ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so they
-are expected to give the same reference; nothing checks that they agree. Nothing ties a Shape
-to the `retry-after` field of RESERVED-FLAGS.md, section 3.3 either. There is no catch-all
+`statuses` and `shapes` need not list the same statuses. The Shapes an Action gives for its
+Formats, for every Format and not only `json` and `yaml`, are expected to describe the same
+data, since a CLI SHOULD write the same fields and values whichever Format is given
+([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1); a Shape under `json` and one under
+`yaml` are expected to give the same reference (urcl-ezr). No conformance rule checks that
+they agree, since whether two JSON Schemas agree cannot be checked in general. Nothing ties a
+Shape to the `retry-after` field of RESERVED-FLAGS.md, section 3.3. There is no catch-all
 key for the statuses not listed, such as OpenAPI's `default`. A Schema says nothing about
 standard output without `format` or about a stream of values, and has nothing for a Format
 of the CLI's own, such as `csv`, beyond what any format entry has.
