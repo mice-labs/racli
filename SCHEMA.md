@@ -263,10 +263,13 @@ value that is a JSON Schema, and its `$schema`, where it has one, is as stated a
 
 A Shape says this: for a command line that reaches this Action with this Format, standard
 output on this exit status holds exactly one document, and that document matches the Shape.
-So a Shape forbids empty standard output for its exit status and Format, where
-[`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 alone allows it; this is intended
-(urcl-ezr). A Shape under 6 has the CLI print a document on every rate limit, and whether
-that document must hold `retry-after` is for the Shape to say, with `required`. An exit
+So under `json` and `yaml` a Shape forbids empty standard output for its exit status and
+Format, where [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3 alone allows it; this is
+intended (urcl-ezr). Under `toon` empty standard output is the TOON document of the empty
+object (that section), so there the Shape decides whether it is allowed: it is allowed where
+the empty object matches the Shape. A Shape under 6 has the CLI print a document on every
+rate limit, and whether that document must hold `retry-after` is for the Shape to say, with
+`required`. An exit
 status with no key in `shapes`, and a format entry with no `shapes`, say nothing about
 standard output, which may be empty.
 
@@ -281,8 +284,8 @@ should be in that format, the Schema gives no Shape for it.
 Under `json` the document matched is the JSON value standard output holds. Under `yaml` and
 `toon` it is the value the YAML or TOON document carries, which is the value `json` would
 carry ([`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.1), so a TOON number is matched as
-the number it stands for, not as its spelling. What empty standard output means under
-`toon`, and why a CLI cannot write the empty object there, are given in
+the number it stands for, not as its spelling. Why empty standard output under `toon` is the
+empty object where a Shape is given, and ambiguous where none is, is given in
 [`RESERVED-FLAGS.md`](RESERVED-FLAGS.md), section 3.3.
 
 For a Format of the CLI's own, such as `csv`, a Shape means what the CLI says it means; this

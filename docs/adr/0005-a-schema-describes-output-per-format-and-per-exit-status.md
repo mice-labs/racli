@@ -108,6 +108,6 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   ([ADR 0004](0004-urcl-reserves-flag-names-and-exit-statuses-but-no-action.md)). A Shape
   under `toon` is matched against the value the TOON document carries, as one under `yaml`
   is, and the Shapes under `json`, `yaml` and `toon` are expected to give the same reference.
-  A Shape forbids empty standard output under `toon` as under any Format, so where the empty
-  object is the result, which TOON writes as an empty document, a CLI cannot satisfy the
-  Shape (urcl-ezr).
+  Under `toon` a Shape means standard output holds exactly one document, as under any
+  Format, and TOON writes the empty object as an empty document, so there empty standard
+  output is the empty object and the Shape decides whether it is allowed (urcl-ezr).

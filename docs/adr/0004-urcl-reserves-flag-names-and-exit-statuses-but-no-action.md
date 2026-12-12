@@ -102,10 +102,13 @@ itself or exits with 1.
   of the TOON specification carrying the same value `json` would. It is a compact Format for
   a Caller that is a language model, which pays per token. The Specification has no released
   version, so the reservation comes as a change to its draft. One rule still covers the three
-  reserved values: standard output is empty or exactly one document, and empty standard
-  output is no document. Since TOON writes the empty object at the root as an empty
-  document, a CLI cannot write that result under `toon`; this is left as a stated limit
-  (urcl-ezr).
+  reserved values: standard output is empty or exactly one document. Under `json` and `yaml`
+  empty standard output is no document, but TOON writes the empty object at the root as an
+  empty document, so under `toon` empty standard output is ambiguous. Where the CLI's Schema
+  gives a Shape for that Action, Format and exit status, it is the empty object; elsewhere a
+  CLI that offers `toon` SHOULD say which it is, in its Schema or its documentation. So a
+  CLI can give the empty object as a result under `toon`, and URCL still gives it no TOON
+  spelling of its own (urcl-ezr).
 - 2026-12-11: standard output on a refused `format` is no longer wholly unconstrained. A CLI
   still need not write there, but what it writes SHOULD be in the format asked for where
   that format is defined, so that a Caller may be able to parse it; where it is not defined,

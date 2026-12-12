@@ -112,17 +112,21 @@ format it should be where the format asked for is defined.
 
 - For `json`, `yaml` and `toon`, standard output MUST be either empty or exactly one
   document in that format, whatever the exit status. On exit status 0, that document is the
-  result of the command line. Empty standard output means the CLI wrote no document, never
-  the empty object, under `toon` as under `json` and `yaml`.
+  result of the command line. Under `json` and `yaml`, empty standard output means the CLI
+  wrote no document; under `toon` it can also be the empty object, as follows.
 - For a value of the CLI's own, the CLI says what standard output holds.
 
-TOON itself decodes an empty document to the empty object, so under `toon` this rule leaves a
-CLI no way to write the empty object as the whole document. TOON version 4.4 encodes an empty
-object at the root as an empty document, with no lines (its section 8), and gives an encoder
-no other way to write it: an encoder writes no blank line, comment line or trailing newline
-(its sections 5.1 and 12). An Action whose result may be the empty object therefore cannot
-give that result under `toon`. This is a stated limit of `toon`; URCL gives the empty object
-no TOON spelling of its own (urcl-ezr).
+TOON version 4.4 encodes an empty object at the root as an empty document, with no lines (its
+section 8), and gives an encoder no other way to write it: an encoder writes no blank line,
+comment line or trailing newline (its sections 5.1 and 12). TOON also decodes an empty
+document to the empty object. So under `toon`, empty standard output alone does not say
+whether the CLI wrote no document or wrote the empty object. Where the CLI's Schema gives a
+Shape for that Action, `toon` and exit status, standard output holds exactly one document
+([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard output there is the TOON document
+of the empty object, and it matches or fails the Shape as the empty object does. Where no
+Shape is given, a Caller cannot tell the two apart from the output, and a CLI that offers
+`toon` SHOULD say which it is, in its Schema (a Shape for that exit status) or in its
+documentation. URCL gives the empty object no TOON spelling of its own (urcl-ezr).
 
 On exit status 6, where a CLI writes standard output in a format that can hold named fields
 and knows how long the Caller has to wait, the output SHOULD have a top-level field
