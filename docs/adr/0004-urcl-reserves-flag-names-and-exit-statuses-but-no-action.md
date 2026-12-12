@@ -23,11 +23,15 @@ offers the Flag it gives it no other meaning. Whether or not it offers `format`,
 selects the format of standard output by no other Flag, so that a Caller never meets a
 second way of choosing it.
 
-A command line that does not conform has no Parse in which to find `format`, so the design
-first said that such a line writes nothing to standard output. That would forbid output for
-the other forms a CLI MAY accept (Specification, section 4, item 5), such as `--help`, which
-are outside the Reserved Flags. So the rule binds refusals only: a CLI that refuses a
-command line that does not conform writes nothing to standard output.
+A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
+Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
+on that refusal, such as what went wrong and the next step, so that it can tell the Caller
+how to recover, and need not. Where it writes there and the format asked for is defined (a
+single `format` whose value is reserved, or one the CLI gives a format for on some Action),
+the output should be in that format, so that a Caller may be able to parse it, though it
+cannot rely on it. Where the format is not defined, and on the refusal of a command line that
+does not conform, which has no Parse in which to find `format`, URCL does not define or
+constrain standard output (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -57,7 +61,7 @@ itself or exits with 1.
   preference order, which a command line does not need, and `format` reads plainly.
 - **Make offering `--format=json` a MUST.** Rejected for now: an Action that only streams
   has no single JSON document to give. Whether offering `format` becomes a MUST is left for
-  later (urcl-ezr).
+  later, with streams of values (urcl-dxf).
 - **The `sysexits.h` numbers, such as 64 for a usage error.** Rejected because argparse,
   click, clap and Go's flag package already exit 2 on a bad Flag, and the small numbers are
   the ones such CLIs already use. 64 to 125 stay with the CLI, so a CLI that uses
@@ -80,5 +84,36 @@ itself or exits with 1.
   version bump is where that is handled.
 - A Caller that gets 1, a status from 64 to 125, or no status at all knows nothing about
   whether a Resource was changed.
-- How a Schema describes output, streams of values, what standard output holds on a non-zero
-  status, and a status for a partly completed Action are left for later (urcl-ezr).
+- How a Schema describes output and what standard output holds on a non-zero status are
+  settled by [ADR 0005](0005-a-schema-describes-output-per-format-and-per-exit-status.md),
+  which also gives a partly completed Action no status of its own. Streams of values are
+  left for later (urcl-dxf).
+
+## Amendments
+
+- 2026-12-10: the decision first required nothing on standard output where `format` is
+  refused, and where a CLI refuses a command line that does not conform (a rule narrowed to
+  refusals so as not to forbid `--help` and the other forms a CLI MAY accept under the
+  Specification, section 4, item 5). Both requirements are dropped: a CLI should be able to
+  tell the Caller what went wrong and the next step, and the Specification does not
+  constrain standard output on exit status 2. The refusal with exit status 2 stays
+  (urcl-ezr). The amendment of 2026-12-11 narrows this for a refused `format`.
+- 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
+  document of version 4.4 of the TOON specification carrying the same value `json` would. It
+  is a compact Format for a Caller that is a language model, which pays per token. The
+  Specification has no released version, so the reservation comes as a change to its draft.
+  One rule still covers the three reserved values: standard output is empty or exactly one
+  document. Under `json` and `yaml` empty standard output is no document, but TOON writes the
+  empty object at the root as an empty document, so under `toon` empty standard output is
+  ambiguous. Where the CLI's Schema gives a Shape for that Action, Format and exit status, it
+  is the empty object; elsewhere a CLI that offers `toon` SHOULD say which it is. A Schema
+  can say only that it is the empty object, by a Shape, so that it is no document is said in
+  the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
+  URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
+  first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
+- 2026-12-11: standard output on a refused `format` is no longer wholly unconstrained. A CLI
+  still need not write there, but what it writes SHOULD be in the format asked for where
+  that format is defined, so that a Caller may be able to parse it; where it is not defined,
+  as for `--format=xml` on a CLI with no `xml`, `--format` with no value, `--format=` with an
+  empty value or `format` given more than once, standard output stays unconstrained
+  (urcl-ezr).
