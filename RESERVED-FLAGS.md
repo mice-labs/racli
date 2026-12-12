@@ -119,14 +119,16 @@ format it should be where the format asked for is defined.
 TOON version 4.4 encodes an empty object at the root as an empty document, with no lines (its
 section 8), and gives an encoder no other way to write it: an encoder writes no blank line,
 comment line or trailing newline (its sections 5.1 and 12). TOON also decodes an empty
-document to the empty object. So under `toon`, empty standard output alone does not say
-whether the CLI wrote no document or wrote the empty object. Where the CLI's Schema gives a
-Shape for that Action, `toon` and exit status, standard output holds exactly one document
-([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard output there is the TOON document
-of the empty object, and it matches or fails the Shape as the empty object does. Where no
-Shape is given, a Caller cannot tell the two apart from the output, and a CLI that offers
-`toon` SHOULD say which it is, in its Schema (a Shape for that exit status) or in its
-documentation. URCL gives the empty object no TOON spelling of its own (urcl-ezr).
+document to the empty object (its section 5). So under `toon`, empty standard output alone
+does not say whether the CLI wrote no document or wrote the empty object. Where the CLI's
+Schema gives a Shape for that Action, `toon` and exit status, standard output holds exactly
+one document ([`SCHEMA.md`](SCHEMA.md), section 3.8), so empty standard output there is the
+TOON document of the empty object, and it matches or fails the Shape as the empty object
+does. Where no Shape is given, a Caller cannot tell the two apart from the output, and a CLI
+that offers `toon` SHOULD say which it is. Its Schema can say only that it is the empty
+object, by a Shape for that exit status, since an exit status with no Shape says nothing
+about standard output; that it is no document can be said only in its documentation. URCL
+gives the empty object no TOON spelling of its own (urcl-ezr).
 
 On exit status 6, where a CLI writes standard output in a format that can hold named fields
 and knows how long the Caller has to wait, the output SHOULD have a top-level field

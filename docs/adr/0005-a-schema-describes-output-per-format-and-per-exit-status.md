@@ -109,5 +109,6 @@ one of 64 to 125. HTTP's 207 is useful only with the multistatus body WebDAV def
   under `toon` is matched against the value the TOON document carries, as one under `yaml`
   is, and the Shapes under `json`, `yaml` and `toon` are expected to give the same reference.
   Under `toon` a Shape means standard output holds exactly one document, as under any
-  Format, and TOON writes the empty object as an empty document, so there empty standard
-  output is the empty object and the Shape decides whether it is allowed (urcl-ezr).
+  Format, and TOON writes the empty object at the root as an empty document, so there empty
+  standard output is the empty object and the Shape decides whether it is allowed
+  (urcl-ezr).

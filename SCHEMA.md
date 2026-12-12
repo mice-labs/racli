@@ -269,9 +269,8 @@ intended (urcl-ezr). Under `toon` empty standard output is the TOON document of 
 object (that section), so there the Shape decides whether it is allowed: it is allowed where
 the empty object matches the Shape. A Shape under 6 has the CLI print a document on every
 rate limit, and whether that document must hold `retry-after` is for the Shape to say, with
-`required`. An exit
-status with no key in `shapes`, and a format entry with no `shapes`, say nothing about
-standard output, which may be empty.
+`required`. An exit status with no key in `shapes`, and a format entry with no `shapes`, say
+nothing about standard output, which may be empty.
 
 A Shape under 2 or 3 covers only the refusals that reach the Action with a Format it offers,
 such as a missing required Flag or an Id that picks out no Member. Where the Path names no

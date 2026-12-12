@@ -98,17 +98,19 @@ itself or exits with 1.
   tell the Caller what went wrong and the next step, and the Specification does not
   constrain standard output on exit status 2. The refusal with exit status 2 stays
   (urcl-ezr). The amendment of 2026-12-11 narrows this for a refused `format`.
-- 2026-12-10: `toon` is reserved beside `json` and `yaml`, as a TOON document of version 4.4
-  of the TOON specification carrying the same value `json` would. It is a compact Format for
-  a Caller that is a language model, which pays per token. The Specification has no released
-  version, so the reservation comes as a change to its draft. One rule still covers the three
-  reserved values: standard output is empty or exactly one document. Under `json` and `yaml`
-  empty standard output is no document, but TOON writes the empty object at the root as an
-  empty document, so under `toon` empty standard output is ambiguous. Where the CLI's Schema
-  gives a Shape for that Action, Format and exit status, it is the empty object; elsewhere a
-  CLI that offers `toon` SHOULD say which it is, in its Schema or its documentation. So a
-  CLI can give the empty object as a result under `toon`, and URCL still gives it no TOON
-  spelling of its own (urcl-ezr).
+- 2026-12-10, revised 2026-12-11: `toon` is reserved beside `json` and `yaml`, as a TOON
+  document of version 4.4 of the TOON specification carrying the same value `json` would. It
+  is a compact Format for a Caller that is a language model, which pays per token. The
+  Specification has no released version, so the reservation comes as a change to its draft.
+  One rule still covers the three reserved values: standard output is empty or exactly one
+  document. Under `json` and `yaml` empty standard output is no document, but TOON writes the
+  empty object at the root as an empty document, so under `toon` empty standard output is
+  ambiguous. Where the CLI's Schema gives a Shape for that Action, Format and exit status, it
+  is the empty object; elsewhere a CLI that offers `toon` SHOULD say which it is. A Schema
+  can say only that it is the empty object, by a Shape, so that it is no document is said in
+  the CLI's documentation. So a CLI can give the empty object as a result under `toon`, and
+  URCL still gives it no TOON spelling of its own. The revision of 2026-12-11 replaced a
+  first rule that empty standard output under `toon` is never the empty object (urcl-ezr).
 - 2026-12-11: standard output on a refused `format` is no longer wholly unconstrained. A CLI
   still need not write there, but what it writes SHOULD be in the format asked for where
   that format is defined, so that a Caller may be able to parse it; where it is not defined,
