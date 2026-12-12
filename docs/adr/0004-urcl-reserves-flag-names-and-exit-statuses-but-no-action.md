@@ -24,11 +24,14 @@ selects the format of standard output by no other Flag, so that a Caller never m
 second way of choosing it.
 
 A refused `format` is never ignored: the CLI exits with 2, or with 3 where the Path names no
-Resource, a refusal either way, so no Resource is changed. URCL does not define or constrain
-standard output on that refusal, nor on the refusal of a command line that does not conform,
-which has no Parse in which to find `format`. A CLI may write there, such as what went wrong
-and the next step, so that it can tell the Caller how to recover, and a Caller cannot rely on
-parsing it as the Format it asked for (urcl-ezr).
+Resource, a refusal either way, so no Resource is changed. A CLI may write standard output
+on that refusal, such as what went wrong and the next step, so that it can tell the Caller
+how to recover, and need not. Where it writes there and the format asked for is defined (a
+single `format` whose value is reserved, or one the CLI gives a format for on some Action),
+the output should be in that format, so that a Caller may be able to parse it, though it
+cannot rely on it. Where the format is not defined, and on the refusal of a command line that
+does not conform, which has no Parse in which to find `format`, URCL does not define or
+constrain standard output (urcl-ezr).
 
 The exit statuses are split by whether a Resource was changed, not by whose fault the
 outcome was. 2 to 6 are refusals: the CLI is sure no Resource was changed. 1 and 64 to 125
@@ -95,6 +98,11 @@ itself or exits with 1.
   tell the Caller what went wrong and the next step, and the Specification does not
   constrain standard output on exit status 2. The refusal with exit status 2 stays
   (urcl-ezr).
+- 2026-12-11: standard output on a refused `format` is no longer wholly unconstrained. A CLI
+  still need not write there, but what it writes SHOULD be in the format asked for where
+  that format is defined, so that a Caller may be able to parse it; where it is not defined,
+  as for `--format=xml` on a CLI with no `xml`, `--format` with no value or `format` given
+  more than once, standard output stays unconstrained (urcl-ezr).
 - 2026-12-10: `toon` is reserved beside `json` and `yaml`, as a TOON document of version 4.4
   of the TOON specification carrying the same value `json` would. It is a compact Format for
   a Caller that is a language model, which pays per token. The Specification has no released
